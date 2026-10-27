@@ -1,0 +1,17 @@
+# Build output
+target/
+*.class
+
+# Test results
+reports/
+test-output/
+*.log
+screenshots/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
