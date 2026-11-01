@@ -1,10 +1,9 @@
-package automationexercise;
+package pageobjects.automationexercise;
 
 import org.openqa.selenium.By;
 
-import common.Utilities;
-
-public class CheckoutPage extends GeneralPage{
+import common.common.Utilities;
+public class CheckoutPage extends GeneralPage {
 
 	// Locators
 	private static final By _deliveryAddress = By.xpath("//ul[@id='address_delivery']//li[contains(@class, 'address_address2') and normalize-space(.) != '']");

@@ -1,16 +1,13 @@
-package constant;
-
-import org.openqa.selenium.WebDriver;
+package common.constant;
 
 import common.Random;
 
 public class Constant {
-	public static WebDriver WEBDRIVER;
 
 	public static final String GURREILLAMAIL_URL = "https://www.guerrillamail.com";
 	
 	/* Automation Exercise */
-	public static final String AUTOMATION_EXERCISE = " https://www.automationexercise.com/";
+	public static final String AUTOMATION_EXERCISE = "https://www.automationexercise.com/";
 	public static final String FULL_NAME = "Nguyen Van Test";
 	public static final String FIRST_NAME = "Nguyen";
 	public static final String LAST_NAME = "Test";

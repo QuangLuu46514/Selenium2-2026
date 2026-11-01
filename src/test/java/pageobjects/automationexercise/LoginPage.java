@@ -1,8 +1,8 @@
-package automationexercise;
+package pageobjects.automationexercise;
 
 import org.openqa.selenium.By;
 
-import common.Utilities;
+import common.common.Utilities;
 
 public class LoginPage extends GeneralPage {
 

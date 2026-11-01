@@ -3,9 +3,10 @@ package automationexercise;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import common.Utilities;
-import constant.Menu;
-import constant.Constant;
+import common.common.Utilities;
+import common.constant.Constant;
+import pageobjects.automationexercise.*;
+import java.util.UUID;
 
 public class RegistrationAddressTest extends TestBase{
 	HomePage homePage = new HomePage();
@@ -16,10 +17,11 @@ public class RegistrationAddressTest extends TestBase{
 	
 	@Test
 	public void TC02() {
+		String email = "name_" + UUID.randomUUID() + "@gmail.com";
 
-		loginPage = homePage.open().gotoPage(Menu.SIGNUP_LOGIN);
+		loginPage = homePage.open().gotoPage(constant.Menu.SIGNUP_LOGIN);
 		Utilities.reload();
-		signUpPage = loginPage.signUp(Constant.FULL_NAME, Constant.EMAIL_ADDRESS);
+		signUpPage = loginPage.signUp(Constant.FULL_NAME, email);
 		homePage = signUpPage.creatNewAccount(Constant.PASSWORD, Constant.FIRST_NAME, Constant.LAST_NAME, Constant.ADDRESS, Constant.COUNTRY, Constant.CITY, Constant.ZIP_CODE, Constant.MOBILE_PHONE);
 		homePage.addProductToCart();
 		viewCartPage = homePage.clickViewCart();

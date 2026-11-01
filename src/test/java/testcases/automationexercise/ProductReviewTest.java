@@ -3,10 +3,9 @@ package automationexercise;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import common.Random;
-import common.Utilities;
-import constant.Constant;
-import constant.Menu;
+import common.common.Utilities;
+import common.constant.Constant;
+import pageobjects.automationexercise.*;
 
 public class ProductReviewTest extends TestBase {
 	HomePage homePage = new HomePage();
@@ -16,10 +15,9 @@ public class ProductReviewTest extends TestBase {
 	@Test
 	public void TC01() {
 
-		productPage = homePage.open().gotoPage(Menu.PRODUCTS);
+		productPage = homePage.open().gotoPage(constant.Menu.PRODUCTS);
 		Utilities.reload();
-		int indexRandom = Random.randomNumber(Constant.MIN_INDEX_PRODUCT, Constant.MAX_INDEX_PRODUCT);
-		productPage.selectProduct(indexRandom);
+		productPage.selectRandomProduct();
 
 		Assert.assertTrue(productDetailsPage.isWriteYourReviewDisplay());
 

@@ -1,10 +1,10 @@
-package automationexercise;
+package pageobjects.automationexercise;
 
 import org.openqa.selenium.By;
 
 import common.Random;
-import common.Utilities;
-import constant.Constant;
+import common.common.Utilities;
+import common.constant.Constant;
 
 public class HomePage extends GeneralPage{
 
@@ -13,25 +13,30 @@ public class HomePage extends GeneralPage{
 
     // Locators
 	private static final By _btnViewCart = By.xpath("//div[contains(@class, 'modal-confirm')]//a[@href='/view_cart']");
+	private static final By _products = By.cssSelector(".features_items .productinfo a.add-to-cart");
 
 	// Methods
 	public HomePage open() {
 		Utilities.open(Constant.AUTOMATION_EXERCISE);
 		return this;
 	}
-	
-	public void addProductToCart() {
-		int indexRandom = Random.randomNumber(Constant.MIN_INDEX_PRODUCT, Constant.MAX_INDEX_PRODUCT);
-		String indexStr = String.valueOf(indexRandom);
-        // Variables
-        Utilities.hover(Utilities.getLocatorElement(_productXpath, indexStr));
-		Utilities.click(Utilities.getLocatorElement(_productXpath, indexStr));
+
+	public HomePage waitUntilLoaded() {
+		Utilities.waitForVisible(_products);
+		return this;
 	}
-	
+
+	public void addProductToCart() {
+		waitUntilLoaded();
+		var products = Utilities.findElements(_products);
+		String productId = products.get(Random.randomNumber(products.size()))
+				.getAttribute("data-product-id");
+		Utilities.click(Utilities.getLocatorElement(_productXpath, productId));
+	}
+
 	public ViewCartPage clickViewCart() {
 		Utilities.click(_btnViewCart);
 		return new ViewCartPage();
 	}
-	
-	
+
 }

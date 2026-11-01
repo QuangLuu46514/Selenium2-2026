@@ -1,4 +1,13 @@
 package core.config;
 
-public class BrowserType {
+public enum BrowserType {
+    CHROME,
+    EDGE;
+
+    public static BrowserType from(String value) {
+        return BrowserType.valueOf(
+                value.trim().toUpperCase()
+        );
+    }
+
 }

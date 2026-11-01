@@ -1,6 +1,8 @@
-package automationexercise;
+package pageobjects.automationexercise;
 
-import common.Utilities;
+import common.common.Utilities;
+import common.Random;
+import org.openqa.selenium.By;
 
 public class ProductPage extends GeneralPage{
 	
@@ -15,6 +17,15 @@ public class ProductPage extends GeneralPage{
 	public void selectProduct(int indexRandom) {
 		String indexStr = String.valueOf(indexRandom);
 		clickViewProduct(indexStr);
+	}
+
+	public void selectRandomProduct() {
+		By links = By.cssSelector(".features_items a[href^='/product_details/']");
+		Utilities.waitForVisible(links);
+		var products = Utilities.findElements(links);
+		String href = products.get(Random.randomNumber(products.size())).getAttribute("href");
+		String productId = href.substring(href.lastIndexOf('/') + 1);
+		clickViewProduct(productId);
 	}
 
 }

@@ -1,8 +1,8 @@
-package automationexercise;
+package pageobjects.automationexercise;
 
 import org.openqa.selenium.By;
 
-import common.Utilities;
+import common.common.Utilities;
 import constant.CreateAccountFields;
 
 public class SignUpPage extends GeneralPage {
@@ -13,23 +13,28 @@ public class SignUpPage extends GeneralPage {
 
 	// Locators
 	private static final By _btnCreateAccount = By.xpath("//button[contains(text(), 'Create Account')]");
+	private static final By _accountCreated = By.xpath("//h2[normalize-space(.)='Account Created!']");
+	private static final By _btnContinue = By.cssSelector("a[data-qa='continue-button']");
 
 	// Methods
-	
-	public HomePage creatNewAccount(String password, 
-			String firstName, String lastName, String 
-			address, String country, String city, String zipCode, 
+
+	public HomePage creatNewAccount(String password,
+			String firstName, String lastName, String
+			address, String country, String city, String zipCode,
 			int mobilePhone) {
 		Utilities.enter(Utilities.getLocatorElement(_txtFields, CreateAccountFields.PASSWORD.getText()), password);
 		Utilities.enter(Utilities.getLocatorElement(_txtFields, CreateAccountFields.FIRST_NAME.getText()), firstName);
 		Utilities.enter(Utilities.getLocatorElement(_txtFields, CreateAccountFields.LAST_NAME.getText()), lastName);
 		Utilities.enter(Utilities.getLocatorElement(_txtFields, CreateAccountFields.ADDRESS.getText()), address);
-		Utilities.enter(Utilities.getLocatorElement(_country, CreateAccountFields.COUNTRY.getText()), country);
+		Utilities.selectByVisibleText(Utilities.findElement(Utilities.getLocatorElement(_country, CreateAccountFields.COUNTRY.getText())), country);
+		Utilities.enter(Utilities.getLocatorElement(_txtFields, CreateAccountFields.STATE.getText()), city);
 		Utilities.enter(Utilities.getLocatorElement(_txtFields, CreateAccountFields.CITY.getText()), city);
 		Utilities.enter(Utilities.getLocatorElement(_txtFields, CreateAccountFields.ZIPCODE.getText()), zipCode);
 		Utilities.enter(Utilities.getLocatorElement(_txtFields, CreateAccountFields.MOBILE_NUMBER.getText()), String.valueOf(mobilePhone));
 		Utilities.click(_btnCreateAccount);
-		return new HomePage();
+		Utilities.waitForVisible(_accountCreated);
+		Utilities.click(_btnContinue);
+		return new HomePage().waitUntilLoaded();
 	}
-	
+
 }
