@@ -3,7 +3,7 @@ package pageobjects.automationexercise;
 import org.openqa.selenium.By;
 
 import common.common.Utilities;
-import constant.CreateAccountFields;
+import common.constant.CreateAccountFields;
 
 public class SignUpPage extends GeneralPage {
 

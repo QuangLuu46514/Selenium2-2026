@@ -1,4 +1,4 @@
-package automationexercise;
+package testcases.automationexercise;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -15,7 +15,7 @@ public class ProductReviewTest extends TestBase {
 	@Test
 	public void TC01() {
 
-		productPage = homePage.open().gotoPage(constant.Menu.PRODUCTS);
+		productPage = homePage.open().gotoPage(common.constant.Menu.PRODUCTS);
 		Utilities.reload();
 		productPage.selectRandomProduct();
 

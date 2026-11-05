@@ -1,6 +1,6 @@
 package common.constant;
 
-import common.Random;
+import common.common.Random;
 
 public class Constant {
 

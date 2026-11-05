@@ -1,7 +1,7 @@
 package pageobjects.automationexercise;
 
 import common.common.Utilities;
-import common.Random;
+import common.common.Random;
 import org.openqa.selenium.By;
 
 public class ProductPage extends GeneralPage{

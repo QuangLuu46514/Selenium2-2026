@@ -1,4 +1,4 @@
-package constant;
+package common.constant;
 
 public enum MailType {
 	CONFIRM_ACCOUNT("Please confirm your account"), RESET_PASSWORD("Please reset your password");

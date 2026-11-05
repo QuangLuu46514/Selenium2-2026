@@ -1,4 +1,4 @@
-package automationexercise;
+package testcases.automationexercise;
 
 import core.driver.DriverManager;
 import org.testng.annotations.*;

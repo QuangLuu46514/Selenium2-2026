@@ -1,4 +1,4 @@
-package automationexercise;
+package testcases.automationexercise;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -19,7 +19,7 @@ public class RegistrationAddressTest extends TestBase{
 	public void TC02() {
 		String email = "name_" + UUID.randomUUID() + "@gmail.com";
 
-		loginPage = homePage.open().gotoPage(constant.Menu.SIGNUP_LOGIN);
+		loginPage = homePage.open().gotoPage(common.constant.Menu.SIGNUP_LOGIN);
 		Utilities.reload();
 		signUpPage = loginPage.signUp(Constant.FULL_NAME, email);
 		homePage = signUpPage.creatNewAccount(Constant.PASSWORD, Constant.FIRST_NAME, Constant.LAST_NAME, Constant.ADDRESS, Constant.COUNTRY, Constant.CITY, Constant.ZIP_CODE, Constant.MOBILE_PHONE);

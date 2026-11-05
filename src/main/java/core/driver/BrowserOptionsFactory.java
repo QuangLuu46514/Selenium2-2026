@@ -5,6 +5,7 @@ import core.config.DriverConfig;
 import org.openqa.selenium.MutableCapabilities;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeOptions;
+import org.openqa.selenium.firefox.FirefoxOptions;
 
 public final class BrowserOptionsFactory {
 
@@ -16,6 +17,7 @@ public final class BrowserOptionsFactory {
         return switch (config.getBrowser()) {
             case CHROME -> buildChromeOptions(config);
             case EDGE -> buildEdgeOptions(config);
+            case FIREFOX -> buildFirefoxOptions(config);
         };
     }
 
@@ -34,6 +36,17 @@ public final class BrowserOptionsFactory {
             );
         }
 
+        return options;
+    }
+
+    private static FirefoxOptions buildFirefoxOptions(DriverConfig config) {
+        FirefoxOptions options = new FirefoxOptions();
+        if (config.isFirefoxDisableNotifications()) {
+            options.addPreference("dom.webnotifications.enabled", false);
+        }
+        if (config.isHeadless()) {
+            options.addArguments(config.getFirefoxHeadlessArgument());
+        }
         return options;
     }
 
