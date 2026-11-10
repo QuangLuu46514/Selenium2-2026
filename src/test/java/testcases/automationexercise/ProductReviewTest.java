@@ -5,6 +5,7 @@ import org.testng.annotations.Test;
 
 import common.common.Utilities;
 import common.constant.Constant;
+import common.constant.Menu;
 import pageobjects.automationexercise.*;
 
 public class ProductReviewTest extends TestBase {
@@ -15,7 +16,7 @@ public class ProductReviewTest extends TestBase {
 	@Test
 	public void TC01() {
 
-		productPage = homePage.open().gotoPage(common.constant.Menu.PRODUCTS);
+		productPage = homePage.open().gotoPage(Menu.PRODUCTS);
 		Utilities.reload();
 		productPage.selectRandomProduct();
 

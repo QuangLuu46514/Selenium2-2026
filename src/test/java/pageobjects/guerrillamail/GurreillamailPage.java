@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 
 import common.common.Utilities;
 import common.constant.Constant;
+import common.constant.MailType;
 
 
 public class GurreillamailPage {
@@ -21,7 +22,7 @@ public class GurreillamailPage {
 		Utilities.click(_btnSet);
 	}
 
-	public void waitAndClickConfirmEmail(common.constant.MailType mailType) {
+	public void waitAndClickConfirmEmail(MailType mailType) {
 		Utilities.reload();
         // Variables
         String _lblMailType = "//tbody[@id='email_list']/tr//td[contains(normalize-space(), '%s')]";
@@ -47,13 +48,13 @@ public class GurreillamailPage {
 		String mailName = email.split("@")[0];
 		Utilities.switchToAndOpened(Constant.GURREILLAMAIL_URL);
 		setAnEmail(mailName);
-		waitAndClickConfirmEmail(common.constant.MailType.CONFIRM_ACCOUNT);
+		waitAndClickConfirmEmail(MailType.CONFIRM_ACCOUNT);
 		Utilities.switchToLastTab();
 	}
 
 	public void confirmResetPassword() {
 		Utilities.switchToAndOpened(Constant.GURREILLAMAIL_URL);
-		waitAndClickConfirmEmail(common.constant.MailType.RESET_PASSWORD);
+		waitAndClickConfirmEmail(MailType.RESET_PASSWORD);
 		Utilities.switchToLastTab();
 	}
 
