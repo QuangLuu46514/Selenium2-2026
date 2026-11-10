@@ -2,6 +2,10 @@ package core.driver;
 
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WindowType;
+import core.common.constant.TimeoutConstants;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
@@ -13,10 +17,10 @@ public final class Browser {
             Logger.getLogger(Browser.class.getName());
 
     private static final Duration PAGE_LOAD_TIMEOUT =
-            Duration.ofSeconds(30);
+            TimeoutConstants.PAGE_LOAD_TIMEOUT;
 
     private static final Duration POLLING_INTERVAL =
-            Duration.ofMillis(500);
+            TimeoutConstants.POLLING_INTERVAL;
 
     private Browser() {
     }
@@ -77,6 +81,24 @@ public final class Browser {
 
     public static void refresh() {
         driver().navigate().refresh();
+        waitForPageLoaded();
+    }
+
+    public static Object executeScript(String script, Object... args) {
+        return ((JavascriptExecutor) driver()).executeScript(script, args);
+    }
+
+    public static byte[] takeScreenshot() {
+        return ((TakesScreenshot) driver()).getScreenshotAs(OutputType.BYTES);
+    }
+
+    public static void openNewTab(String url) {
+        driver().switchTo().newWindow(WindowType.TAB);
+        navigateTo(url);
+    }
+
+    public static void switchToWindow(String handle) {
+        driver().switchTo().window(handle);
     }
 
     public static void suppressAds() {

@@ -1,6 +1,6 @@
 package core.driver;
 
-import core.config.BrowserType;
+import core.enums.BrowserType;
 import core.config.DriverConfig;
 
 import org.openqa.selenium.WebDriver;
@@ -21,9 +21,9 @@ public final class DriverManager {
     public static void initDriver(String browser) {
         if(DRIVER.get() != null) {
             throw new IllegalStateException(
-                    "WebDriver is not initialized for thread '"
+                    "WebDriver is already initialized for thread '"
                             + Thread.currentThread().getName()
-                            + "'. Call DriverManager.initDriver() first."
+                            + "'. Call DriverManager.quitDriver() before initializing again."
             );
         }
 

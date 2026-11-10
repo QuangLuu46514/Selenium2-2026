@@ -71,6 +71,9 @@
 				<version>${maven.surefire.plugin.version}</version>
 				<configuration>
 					<useModulePath>false</useModulePath>
+					<suiteXmlFiles>
+						<suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile>
+					</suiteXmlFiles>
 				</configuration>
 			</plugin>
 

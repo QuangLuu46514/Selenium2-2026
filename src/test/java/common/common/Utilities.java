@@ -36,7 +36,7 @@ public class Utilities {
     }
 
     public static void reload() {
-        DriverManager.getDriver().navigate().refresh();
+        Browser.refresh();
     }
 
     public static void clear(By locator) {
@@ -94,13 +94,11 @@ public class Utilities {
 
     /* Scroll */
     public static void scrollToElement(By locator) {
-        JavascriptExecutor js = (JavascriptExecutor) DriverManager.getDriver();
-        js.executeScript("arguments[0].scrollIntoView({block:'center'});", findElement(locator));
+        Browser.executeScript("arguments[0].scrollIntoView({block:'center'});", findElement(locator));
     }
 
     public static void scrollToElement(WebElement element) {
-        JavascriptExecutor js = (JavascriptExecutor) DriverManager.getDriver();
-        js.executeScript("arguments[0].scrollIntoView({block:'center'});", element);
+        Browser.executeScript("arguments[0].scrollIntoView({block:'center'});", element);
     }
 
     /* Wait */
@@ -137,18 +135,17 @@ public class Utilities {
     /* Switch To */
     public static void switchToFirstTab() {
         List<String> tabs = new ArrayList<>(DriverManager.getDriver().getWindowHandles());
-        DriverManager.getDriver().switchTo().window(tabs.getFirst());
+        Browser.switchToWindow(tabs.getFirst());
     }
 
     public static void switchToAndOpened(String url) {
-        DriverManager.getDriver().switchTo().newWindow(WindowType.TAB);
-        DriverManager.getDriver().get(url);
+        Browser.openNewTab(url);
     }
 
     public static void switchToLastTab() {
         Set<String> windows = DriverManager.getDriver().getWindowHandles();
         String lastWindow = windows.toArray(new String[0])[windows.size() - 1];
-        DriverManager.getDriver().switchTo().window(lastWindow);
+        Browser.switchToWindow(lastWindow);
     }
 
     // Alert

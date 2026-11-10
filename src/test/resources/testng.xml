@@ -8,7 +8,7 @@
 		<parameter name="browser" value="chrome"/>
 
 		<classes>
-			<class name="automationexercise.ProductReviewTest">
+			<class name="testcases.automationexercise.ProductReviewTest">
 				<methods>
 					<include name="TC01"/>
 				</methods>
@@ -19,7 +19,7 @@
 		<parameter name="browser" value="edge"/>
 
 		<classes>
-			<class name="automationexercise.ProductReviewTest">
+			<class name="testcases.automationexercise.ProductReviewTest">
 				<methods>
 					<include name="TC01"/>
 				</methods>
@@ -31,7 +31,7 @@
 		<parameter name="browser" value="chrome"/>
 
 		<classes>
-			<class name="automationexercise.RegistrationAddressTest">
+			<class name="testcases.automationexercise.RegistrationAddressTest">
 				<methods>
 					<include name="TC02"/>
 				</methods>
@@ -42,7 +42,7 @@
 		<parameter name="browser" value="edge"/>
 
 		<classes>
-			<class name="automationexercise.RegistrationAddressTest">
+			<class name="testcases.automationexercise.RegistrationAddressTest">
 				<methods>
 					<include name="TC02"/>
 				</methods>

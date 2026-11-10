@@ -1,6 +1,6 @@
 package core.driver;
 
-import core.config.BrowserType;
+import core.enums.BrowserType;
 import core.config.DriverConfig;
 
 import org.openqa.selenium.MutableCapabilities;
@@ -9,10 +9,12 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
 
 import java.net.MalformedURLException;
-import java.net.URL;
+import java.net.URI;
 
 public final class DriverFactory {
 
@@ -43,6 +45,7 @@ public final class DriverFactory {
         return switch (browser) {
             case CHROME -> new ChromeDriver((ChromeOptions) options);
             case EDGE -> new EdgeDriver((EdgeOptions) options);
+            case FIREFOX -> new FirefoxDriver((FirefoxOptions) options);
         };
     }
 
@@ -52,10 +55,10 @@ public final class DriverFactory {
 
         try {
             return new RemoteWebDriver(
-                    new URL(remoteUrl), options
+                    URI.create(remoteUrl).toURL(), options
             );
 
-        } catch (MalformedURLException e) {
+        } catch (MalformedURLException | IllegalArgumentException e) {
             throw new IllegalArgumentException(
                     "Invalid Selenium Grid URL: " + remoteUrl, e
             );

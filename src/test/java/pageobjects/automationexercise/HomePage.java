@@ -2,7 +2,7 @@ package pageobjects.automationexercise;
 
 import org.openqa.selenium.By;
 
-import common.Random;
+import common.common.Random;
 import common.common.Utilities;
 import common.constant.Constant;
 
