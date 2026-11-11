@@ -1,17 +1,17 @@
 package pageobjects.automationexercise;
 
-import org.openqa.selenium.By;
+import core.element.Element;
+import core.element.Locator;
 
-import common.common.Utilities;
 
 public class ViewCartPage extends GeneralPage{
 	
 	// Locators
-	private static final By _btnProceedToCheckout = By.xpath("//a[contains(@class, 'check_out')]");
+	private static final Element _btnProceedToCheckout = new Element(Locator.xpath("//a[contains(@class, 'check_out')]"));
 	
 	
 	// Methods
 	public void clickProceedToCheckout() {
-		Utilities.click(_btnProceedToCheckout);
+		_btnProceedToCheckout.click();
 	}
 }

@@ -1,6 +1,6 @@
 package pageobjects.automationexercise;
 
-import common.common.Utilities;
+import core.element.Element;
 import common.constant.Menu;
 
 public class GeneralPage {
@@ -10,7 +10,7 @@ public class GeneralPage {
 
 	// Methods
 	public void gotoTab(Menu menu) {
-		Utilities.click(Utilities.getLocatorElement(_menu, menu.getText()));
+		Element.dynamic(_menu, "Menu [%s]", menu.getText()).click();
 	}
 
 	@SuppressWarnings("unchecked")

@@ -1,16 +1,16 @@
 package pageobjects.automationexercise;
 
-import org.openqa.selenium.By;
+import core.element.Element;
+import core.element.Locator;
 
-import common.common.Utilities;
 public class CheckoutPage extends GeneralPage {
 
 	// Locators
-	private static final By _deliveryAddress = By.xpath("//ul[@id='address_delivery']//li[contains(@class, 'address_address2') and normalize-space(.) != '']");
+	private static final Element _deliveryAddress = new Element(Locator.xpath("//ul[@id='address_delivery']//li[contains(@class, 'address_address2') and normalize-space(.) != '']"));
 
 	// Methods
 	public String getDeliveryAddress() {
-		return Utilities.getText(_deliveryAddress);
+		return _deliveryAddress.getText();
 	}
 	
 }

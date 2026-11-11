@@ -1,8 +1,8 @@
 package pageobjects.automationexercise;
 
-import org.openqa.selenium.By;
+import core.element.Element;
+import core.element.Locator;
 
-import common.common.Utilities;
 import common.constant.CreateAccountFields;
 
 public class SignUpPage extends GeneralPage {
@@ -12,9 +12,9 @@ public class SignUpPage extends GeneralPage {
 	private static final String _country = "//select[@id='%s']";
 
 	// Locators
-	private static final By _btnCreateAccount = By.xpath("//button[contains(text(), 'Create Account')]");
-	private static final By _accountCreated = By.xpath("//h2[normalize-space(.)='Account Created!']");
-	private static final By _btnContinue = By.cssSelector("a[data-qa='continue-button']");
+	private static final Element _btnCreateAccount = new Element(Locator.xpath("//button[contains(text(), 'Create Account')]"));
+	private static final Element _accountCreated = new Element(Locator.xpath("//h2[normalize-space(.)='Account Created!']"));
+	private static final Element _btnContinue = new Element(Locator.css("a[data-qa='continue-button']"));
 
 	// Methods
 
@@ -22,19 +22,23 @@ public class SignUpPage extends GeneralPage {
 			String firstName, String lastName, String
 			address, String country, String city, String zipCode,
 			int mobilePhone) {
-		Utilities.enter(Utilities.getLocatorElement(_txtFields, CreateAccountFields.PASSWORD.getText()), password);
-		Utilities.enter(Utilities.getLocatorElement(_txtFields, CreateAccountFields.FIRST_NAME.getText()), firstName);
-		Utilities.enter(Utilities.getLocatorElement(_txtFields, CreateAccountFields.LAST_NAME.getText()), lastName);
-		Utilities.enter(Utilities.getLocatorElement(_txtFields, CreateAccountFields.ADDRESS.getText()), address);
-		Utilities.selectByVisibleText(Utilities.findElement(Utilities.getLocatorElement(_country, CreateAccountFields.COUNTRY.getText())), country);
-		Utilities.enter(Utilities.getLocatorElement(_txtFields, CreateAccountFields.STATE.getText()), city);
-		Utilities.enter(Utilities.getLocatorElement(_txtFields, CreateAccountFields.CITY.getText()), city);
-		Utilities.enter(Utilities.getLocatorElement(_txtFields, CreateAccountFields.ZIPCODE.getText()), zipCode);
-		Utilities.enter(Utilities.getLocatorElement(_txtFields, CreateAccountFields.MOBILE_NUMBER.getText()), String.valueOf(mobilePhone));
-		Utilities.click(_btnCreateAccount);
-		Utilities.waitForVisible(_accountCreated);
-		Utilities.click(_btnContinue);
+		field(CreateAccountFields.PASSWORD).type(password);
+		field(CreateAccountFields.FIRST_NAME).type(firstName);
+		field(CreateAccountFields.LAST_NAME).type(lastName);
+		field(CreateAccountFields.ADDRESS).type(address);
+		Element.dynamic(_country, "Country [%s]", CreateAccountFields.COUNTRY.getText()).selectByVisibleText(country);
+		field(CreateAccountFields.STATE).type(city);
+		field(CreateAccountFields.CITY).type(city);
+		field(CreateAccountFields.ZIPCODE).type(zipCode);
+		field(CreateAccountFields.MOBILE_NUMBER).type(String.valueOf(mobilePhone));
+		_btnCreateAccount.click();
+		_accountCreated.waitUntilVisible();
+		_btnContinue.click();
 		return new HomePage().waitUntilLoaded();
+	}
+
+	private Element field(CreateAccountFields field) {
+		return Element.dynamic(_txtFields, "Account field [%s]", field.getText());
 	}
 
 }
