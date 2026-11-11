@@ -1,6 +1,7 @@
 package pageobjects.automationexercise;
 
-import org.openqa.selenium.By;
+import core.element.Element;
+import core.element.Locator;
 
 import common.common.Random;
 import common.common.Utilities;
@@ -12,8 +13,8 @@ public class HomePage extends GeneralPage{
 	private static final String _productXpath = "//div[contains(@class,'productinfo')]//a[@data-product-id='%s']";
 
     // Locators
-	private static final By _btnViewCart = By.xpath("//div[contains(@class, 'modal-confirm')]//a[@href='/view_cart']");
-	private static final By _products = By.cssSelector(".features_items .productinfo a.add-to-cart");
+	private static final Element _btnViewCart = new Element(Locator.xpath("//div[contains(@class, 'modal-confirm')]//a[@href='/view_cart']"));
+	private static final Element _products = new Element(Locator.xpath("//div[contains(@class,'features_items')]//div[contains(@class,'productinfo')]//a[contains(@class,'add-to-cart')]"));
 
 	// Methods
 	public HomePage open() {
@@ -22,20 +23,20 @@ public class HomePage extends GeneralPage{
 	}
 
 	public HomePage waitUntilLoaded() {
-		Utilities.waitForVisible(_products);
+		_products.waitUntilVisible();
 		return this;
 	}
 
 	public void addProductToCart() {
 		waitUntilLoaded();
-		var products = Utilities.findElements(_products);
+		var products = _products.findAll();
 		String productId = products.get(Random.randomNumber(products.size()))
 				.getAttribute("data-product-id");
-		Utilities.click(Utilities.getLocatorElement(_productXpath, productId));
+		Element.dynamic(_productXpath, "Add product [%s] to cart", productId).click();
 	}
 
 	public ViewCartPage clickViewCart() {
-		Utilities.click(_btnViewCart);
+		_btnViewCart.click();
 		return new ViewCartPage();
 	}
 

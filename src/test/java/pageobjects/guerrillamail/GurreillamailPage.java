@@ -1,6 +1,7 @@
 package pageobjects.guerrillamail;
 
-import org.openqa.selenium.By;
+import core.element.Element;
+import core.element.Locator;
 
 import common.common.Utilities;
 import common.constant.Constant;
@@ -10,23 +11,23 @@ import common.constant.MailType;
 public class GurreillamailPage {
 
     // Locators
-	private final By _btnEdit = By.xpath("//span[@id='inbox-id']");
-	private final By _txtEmail = By.xpath("//span[@id='inbox-id']//input");
-	private final By _btnSet = By.xpath("//button[@class='save button small']");
-	private final By _linkConfirmEmail = By.xpath("//div[@class='email_body']//a");
+	private final Element _btnEdit = new Element(Locator.xpath("//span[@id='inbox-id']"));
+	private final Element _txtEmail = new Element(Locator.xpath("//span[@id='inbox-id']//input"));
+	private final Element _btnSet = new Element(Locator.xpath("//button[@class='save button small']"));
+	private final Element _linkConfirmEmail = new Element(Locator.xpath("//div[@class='email_body']//a"));
 
 	// Methods
 	public void setAnEmail(String email) {
-		Utilities.click(_btnEdit);
-		Utilities.enter(_txtEmail, email);
-		Utilities.click(_btnSet);
+		_btnEdit.click();
+		_txtEmail.type(email);
+		_btnSet.click();
 	}
 
 	public void waitAndClickConfirmEmail(MailType mailType) {
 		Utilities.reload();
         // Variables
         String _lblMailType = "//tbody[@id='email_list']/tr//td[contains(normalize-space(), '%s')]";
-        By mailLocator = By.xpath(String.format(_lblMailType, mailType.getText()));
+        Element mailLocator = Element.dynamic(_lblMailType, "Email [%s]", mailType.getText());
 
 		long endTime = System.currentTimeMillis() + (Constant.MAX_WAIT_TIMEOUT * 1000);
 
@@ -34,14 +35,14 @@ public class GurreillamailPage {
 
 			Utilities.reload();
 
-			if (!Utilities.findElements(mailLocator).isEmpty()) {
-				Utilities.click(mailLocator);
+			if (mailLocator.exists()) {
+				mailLocator.click();
 				break;
 			}
 		}
 
-		Utilities.waitForVisible(_linkConfirmEmail);
-		Utilities.findElement(_linkConfirmEmail).click();
+		_linkConfirmEmail.waitUntilVisible();
+		_linkConfirmEmail.click();
 	}
 
 	public void activeAccount(String email) {

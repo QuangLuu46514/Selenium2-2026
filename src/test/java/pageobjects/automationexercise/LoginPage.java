@@ -1,21 +1,21 @@
 package pageobjects.automationexercise;
 
-import org.openqa.selenium.By;
+import core.element.Element;
+import core.element.Locator;
 
-import common.common.Utilities;
 
 public class LoginPage extends GeneralPage {
 
 	// Locators
-	private static final By _txtName = By.xpath("//form[@action='/signup']//input[@name='name']");
-	private static final By _txtEmail = By.xpath("//form[@action='/signup']//input[@name='email']");
-	private static final By _btnSignUp = By.xpath("//form[@action='/signup']//button[contains(text(), 'Signup')]");
+	private static final Element _txtName = new Element(Locator.xpath("//form[@action='/signup']//input[@name='name']"));
+	private static final Element _txtEmail = new Element(Locator.xpath("//form[@action='/signup']//input[@name='email']"));
+	private static final Element _btnSignUp = new Element(Locator.xpath("//form[@action='/signup']//button[contains(text(), 'Signup')]"));
 
 	// Methods
 	public SignUpPage signUp(String name, String email) {
-		Utilities.enter(_txtName, name);
-		Utilities.enter(_txtEmail, email);
-		Utilities.click(_btnSignUp);
+		_txtName.type(name);
+		_txtEmail.type(email);
+		_btnSignUp.click();
 		return new SignUpPage();
 	}
 }

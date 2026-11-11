@@ -1,35 +1,35 @@
 package pageobjects.automationexercise;
 
-import org.openqa.selenium.By;
+import core.element.Element;
+import core.element.Locator;
 
-import common.common.Utilities;
 
 public class ProductDetailsPage extends GeneralPage {
 
 	// Locators
-	private static final By _lblReview = By.cssSelector("a[href='#reviews']");
-	private static final By _txtName = By.xpath("//input[@id='name']");
-	private static final By _txtEmail = By.xpath("//input[@id='email']");
-	private static final By _txtReview = By.xpath("//textarea[@id='review']");
-	private static final By _btnSubmit = By.xpath("//button[@id='button-review']");
-	private static final By _lblReviewSuccessMessage = By.xpath("//div[contains(@class,'alert-success')]//span");
+	private static final Element _lblReview = new Element(Locator.css("a[href='#reviews']"));
+	private static final Element _txtName = new Element(Locator.xpath("//input[@id='name']"));
+	private static final Element _txtEmail = new Element(Locator.xpath("//input[@id='email']"));
+	private static final Element _txtReview = new Element(Locator.xpath("//textarea[@id='review']"));
+	private static final Element _btnSubmit = new Element(Locator.xpath("//button[@id='button-review']"));
+	private static final Element _lblReviewSuccessMessage = new Element(Locator.xpath("//div[contains(@class,'alert-success')]//span"));
 
 	// Methods
 
 	public void enterName(String name) {
-		Utilities.enter(_txtName, name);
+		_txtName.type(name);
 	}
 
 	public void enterEmail(String email) {
-		Utilities.enter(_txtEmail, email);
+		_txtEmail.type(email);
 	}
 
 	public void enterReviewText(String reviewText) {
-		Utilities.enter(_txtReview, reviewText);
+		_txtReview.type(reviewText);
 	}
 
 	public void clickSubmit() {
-		Utilities.click(_btnSubmit);
+		_btnSubmit.click();
 	}
 
 	public void fillReviewInfo(String name, String email, String reviewText) {
@@ -40,18 +40,18 @@ public class ProductDetailsPage extends GeneralPage {
 	}
 	
 	public boolean isWriteYourReviewDisplay() {
-		Utilities.waitForVisible(_lblReview);
-		Utilities.waitForVisible(_txtName);
-		Utilities.waitForVisible(_txtEmail);
-		Utilities.waitForVisible(_txtReview);
-        return Utilities.findElement(_lblReview).isDisplayed()
-                && Utilities.findElement(_txtName).isDisplayed()
-                && Utilities.findElement(_txtEmail).isDisplayed()
-                && Utilities.findElement(_txtReview).isDisplayed();
+		_lblReview.waitUntilVisible();
+		_txtName.waitUntilVisible();
+		_txtEmail.waitUntilVisible();
+		_txtReview.waitUntilVisible();
+        return _lblReview.isDisplayed()
+                && _txtName.isDisplayed()
+                && _txtEmail.isDisplayed()
+                && _txtReview.isDisplayed();
     }
 	
 	public boolean isReviewSuccessMessageDisplay() {
-		Utilities.waitForVisible(_lblReviewSuccessMessage);
-		return Utilities.findElement(_lblReviewSuccessMessage).isDisplayed();
+		_lblReviewSuccessMessage.waitUntilVisible();
+		return _lblReviewSuccessMessage.isDisplayed();
 	}
 }

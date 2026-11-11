@@ -1,8 +1,8 @@
 package pageobjects.automationexercise;
 
-import common.common.Utilities;
 import common.common.Random;
-import org.openqa.selenium.By;
+import core.element.Element;
+import core.element.Locator;
 
 public class ProductPage extends GeneralPage{
 	
@@ -11,7 +11,7 @@ public class ProductPage extends GeneralPage{
 	
 	// Methods
 	public void clickViewProduct(String index) {
-		Utilities.click(Utilities.getLocatorElement(_btnViewProduct, index));
+		Element.dynamic(_btnViewProduct, "View product [%s]", index).click();
 	}
 	
 	public void selectProduct(int indexRandom) {
@@ -20,9 +20,9 @@ public class ProductPage extends GeneralPage{
 	}
 
 	public void selectRandomProduct() {
-		By links = By.cssSelector(".features_items a[href^='/product_details/']");
-		Utilities.waitForVisible(links);
-		var products = Utilities.findElements(links);
+		Element links = new Element(Locator.xpath("//div[contains(@class,'features_items')]//a[starts-with(@href,'/product_details/')]"));
+		links.waitUntilVisible();
+		var products = links.findAll();
 		String href = products.get(Random.randomNumber(products.size())).getAttribute("href");
 		String productId = href.substring(href.lastIndexOf('/') + 1);
 		clickViewProduct(productId);
