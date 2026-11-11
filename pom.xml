@@ -20,6 +20,9 @@
 		<selenium.version>4.50.0</selenium.version>
 		<testng.version>7.12.0</testng.version>
 		<extentreports.version>5.1.2</extentreports.version>
+		<slf4j.version>2.0.20</slf4j.version>
+		<logback.version>1.6.3</logback.version>
+		<lombok.version>1.18.34</lombok.version>
 		<maven.compiler.plugin.version>3.14.1</maven.compiler.plugin.version>
 		<maven.surefire.plugin.version>3.5.4</maven.surefire.plugin.version>
 	</properties>
@@ -38,7 +41,6 @@
 			<groupId>org.testng</groupId>
 			<artifactId>testng</artifactId>
 			<version>${testng.version}</version>
-			<scope>test</scope>
 		</dependency>
 
 		<!-- ExtentReports -->
@@ -46,7 +48,26 @@
 			<groupId>com.aventstack</groupId>
 			<artifactId>extentreports</artifactId>
 			<version>${extentreports.version}</version>
-			<scope>test</scope>
+		</dependency>
+
+		<!-- Logging -->
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-api</artifactId>
+			<version>${slf4j.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>ch.qos.logback</groupId>
+			<artifactId>logback-classic</artifactId>
+			<version>${logback.version}</version>
+		</dependency>
+
+		<!-- Generate getters, setters and loggers -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<version>${lombok.version}</version>
+			<scope>provided</scope>
 		</dependency>
 
 	</dependencies>
