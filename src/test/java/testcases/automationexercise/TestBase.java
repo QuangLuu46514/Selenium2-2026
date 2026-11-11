@@ -1,9 +1,11 @@
 package testcases.automationexercise;
 
 import core.driver.DriverManager;
+import core.listeners.TestListener;
 import org.testng.annotations.*;
 import java.lang.reflect.Method;
 
+@Listeners(TestListener.class)
 public class TestBase {
     @BeforeMethod(alwaysRun = true)
     @Parameters({"browser"})
