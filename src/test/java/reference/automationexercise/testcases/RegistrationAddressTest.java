@@ -1,13 +1,14 @@
-package testcases.automationexercise;
+package reference.automationexercise.testcases;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import common.common.Utilities;
-import common.constant.Constant;
-import common.constant.Menu;
+import core.driver.Browser;
+import constant.Constant;
+import reference.automationexercise.constant.AutomationExerciseConstant;
+import reference.automationexercise.constant.Menu;
 import core.report.ReportLog;
-import pageobjects.automationexercise.*;
+import reference.automationexercise.pageobjects.*;
 import java.util.UUID;
 
 public class RegistrationAddressTest extends TestBase{
@@ -23,21 +24,21 @@ public class RegistrationAddressTest extends TestBase{
 
 		ReportLog.step("Open signup page", () -> {
 			loginPage = homePage.open().gotoPage(Menu.SIGNUP_LOGIN);
-			Utilities.reload();
+			Browser.refresh();
 		});
 		ReportLog.step("Sign up with a unique email", () ->
-				signUpPage = loginPage.signUp(Constant.FULL_NAME, email));
+				signUpPage = loginPage.signUp(AutomationExerciseConstant.FULL_NAME, email));
 		ReportLog.step("Create an account with delivery address", () ->
-				homePage = signUpPage.creatNewAccount(Constant.PASSWORD, Constant.FIRST_NAME,
-						Constant.LAST_NAME, Constant.ADDRESS, Constant.COUNTRY, Constant.CITY,
-						Constant.ZIP_CODE, Constant.MOBILE_PHONE));
+				homePage = signUpPage.creatNewAccount(Constant.PASSWORD, AutomationExerciseConstant.FIRST_NAME,
+						AutomationExerciseConstant.LAST_NAME, AutomationExerciseConstant.ADDRESS, AutomationExerciseConstant.COUNTRY, AutomationExerciseConstant.CITY,
+						AutomationExerciseConstant.ZIP_CODE, AutomationExerciseConstant.MOBILE_PHONE));
 		ReportLog.step("Add a product to cart and proceed to checkout", () -> {
 			homePage.addProductToCart();
 			viewCartPage = homePage.clickViewCart();
 			viewCartPage.clickProceedToCheckout();
 		});
 		ReportLog.step("Verify delivery address", () ->
-				Assert.assertEquals(checkoutPage.getDeliveryAddress(), Constant.ADDRESS, "The address is not matched"));
+				Assert.assertEquals(checkoutPage.getDeliveryAddress(), AutomationExerciseConstant.ADDRESS, "The address is not matched"));
 	}
 
 }

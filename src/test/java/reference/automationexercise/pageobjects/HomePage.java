@@ -1,11 +1,11 @@
-package pageobjects.automationexercise;
+package reference.automationexercise.pageobjects;
 
 import core.element.Element;
 import core.element.Locator;
 
-import common.common.Random;
-import common.common.Utilities;
-import common.constant.Constant;
+import common.Random;
+import core.driver.Browser;
+import reference.automationexercise.constant.AutomationExerciseConstant;
 
 public class HomePage extends GeneralPage{
 
@@ -18,7 +18,7 @@ public class HomePage extends GeneralPage{
 
 	// Methods
 	public HomePage open() {
-		Utilities.open(Constant.AUTOMATION_EXERCISE);
+		Browser.navigateTo(AutomationExerciseConstant.AUTOMATION_EXERCISE);
 		return this;
 	}
 

@@ -1,4 +1,4 @@
-package pageobjects.automationexercise;
+package reference.automationexercise.pageobjects;
 
 import core.element.Element;
 import core.element.Locator;

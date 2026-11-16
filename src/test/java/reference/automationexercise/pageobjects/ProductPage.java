@@ -1,6 +1,6 @@
-package pageobjects.automationexercise;
+package reference.automationexercise.pageobjects;
 
-import common.common.Random;
+import common.Random;
 import core.element.Element;
 import core.element.Locator;
 

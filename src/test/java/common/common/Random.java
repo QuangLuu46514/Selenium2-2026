@@ -1,4 +1,4 @@
-package common.common;
+package common;
 
 import java.security.SecureRandom;
 import java.util.concurrent.ThreadLocalRandom;

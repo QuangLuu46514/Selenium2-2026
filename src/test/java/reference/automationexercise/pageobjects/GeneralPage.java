@@ -1,7 +1,7 @@
-package pageobjects.automationexercise;
+package reference.automationexercise.pageobjects;
 
 import core.element.Element;
-import common.constant.Menu;
+import reference.automationexercise.constant.Menu;
 
 public class GeneralPage {
 

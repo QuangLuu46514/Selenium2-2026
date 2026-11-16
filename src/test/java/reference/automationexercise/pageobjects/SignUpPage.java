@@ -1,9 +1,9 @@
-package pageobjects.automationexercise;
+package reference.automationexercise.pageobjects;
 
 import core.element.Element;
 import core.element.Locator;
 
-import common.constant.CreateAccountFields;
+import reference.automationexercise.constant.CreateAccountFields;
 
 public class SignUpPage extends GeneralPage {
 
