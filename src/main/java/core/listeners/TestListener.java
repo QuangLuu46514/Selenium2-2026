@@ -10,8 +10,11 @@ import core.report.ExtentManager;
 import core.report.ExtentTestManager;
 import core.utils.ScreenshotUtils;
 import lombok.extern.slf4j.Slf4j;
-import org.testng.*;
 import org.openqa.selenium.HasCapabilities;
+import org.testng.ISuite;
+import org.testng.ISuiteListener;
+import org.testng.ITestListener;
+import org.testng.ITestResult;
 
 import java.util.Optional;
 
@@ -63,6 +66,7 @@ public class TestListener implements ITestListener, ISuiteListener {
         }
         test.fail(result.getThrowable());
 
+        // Automatically capture and attach a screenshot on test failure
         Optional<String> screenshot = ScreenshotUtils.capture(buildTestName(result));
         if (screenshot.isPresent()) {
             test.fail("Failure Screenshot",
@@ -79,6 +83,7 @@ public class TestListener implements ITestListener, ISuiteListener {
         ExtentTest test = ExtentTestManager.getTest();
 
         if (result.wasRetried()) {
+            // Keep only the final attempt in the report if the failed attempt is configured to retry
             log.warn("--- RETRY TEST: {} (Previous attempt failed: {})", buildTestName(result),
                     result.getThrowable() == null ? "" : result.getThrowable().getMessage());
             if (test != null) {
@@ -86,6 +91,7 @@ public class TestListener implements ITestListener, ISuiteListener {
             }
         } else {
             if (test == null) {
+                // Handled if skipped before onTestStart (e.g., due to dependency failure or @BeforeMethod failure)
                 test = ExtentTestManager.startTest(buildTestName(result), "Skipped before execution start");
                 assignCategories(test, result);
             }
@@ -117,8 +123,17 @@ public class TestListener implements ITestListener, ISuiteListener {
         return methodName;
     }
 
+    /**
+     * Calculates the execution duration of a test method in milliseconds.
+     */
+    /**
+     * Browser name from testng.xml. If the parameter is missing, ask the running driver.
+     */
     private String browserName(ITestResult result) {
-        String browser = result.getTestContext().getCurrentXmlTest().getParameter("browser");
+        String browser = null;
+        if (result.getTestContext() != null && result.getTestContext().getCurrentXmlTest() != null) {
+            browser = result.getTestContext().getCurrentXmlTest().getParameter("browser");
+        }
         if (browser != null && !browser.isBlank()) {
             return browser;
         }

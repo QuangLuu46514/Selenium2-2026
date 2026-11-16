@@ -4,6 +4,7 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 
 public class ExtentTestManager {
+    // ThreadLocal ensures thread safety during parallel test execution
     private static final ThreadLocal<ExtentTest> extentTest = new ThreadLocal<>();
     private static final ExtentReports extent = ExtentManager.getInstance();
 
@@ -21,7 +22,8 @@ public class ExtentTestManager {
         return test;
     }
 
+    // Clean up ThreadLocal reference to avoid memory leaks
     public static void unload() {
-            extentTest.remove();
+        extentTest.remove();
     }
 }

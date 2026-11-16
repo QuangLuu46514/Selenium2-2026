@@ -14,17 +14,27 @@ import java.util.Optional;
 
 @Slf4j
 public class ScreenshotUtils {
-
     private ScreenshotUtils() {
+        // Prevent instantiation of utility class
     }
 
+    /**
+     * Captures a screenshot of the current browser session for the active thread.
+     *
+     * @param testName The name of the test case, used for naming the screenshot file.
+     * @return An Optional containing the path relative to the report file (e.g., "screenshots/TestName_123.png"),
+     * or empty if no browser is active or capture fails. This method never throws exceptions
+     * to ensure screenshot failures do not mask actual test failures.
+     */
     public static Optional<String> capture(String testName) {
         try {
+            // Sanitize test name using constants
             String safeName = testName.replaceAll(
                     ReportConstants.INVALID_CHAR_REGEX,
                     ReportConstants.SAFE_CHAR_REPLACEMENT
             );
 
+            // Build dynamic file name using constants
             String timestamp = LocalDateTime.now().format(
                     DateTimeFormatter.ofPattern(ReportConstants.SCREENSHOT_TIMESTAMP_FORMAT)
             );

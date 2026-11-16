@@ -4,12 +4,10 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.aventstack.extentreports.reporter.configuration.Theme;
 import core.common.constant.ReportConstants;
-import lombok.extern.slf4j.Slf4j;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-@Slf4j
 public class ExtentManager {
     private static ExtentReports extentReports;
 
@@ -38,6 +36,7 @@ public class ExtentManager {
             extentReports.setSystemInfo("Java Version", System.getProperty("java.version", "Unknown"));
             extentReports.setSystemInfo("User", System.getProperty("user.name", "Unknown"));
 
+            // Register JVM shutdown hook to guarantee report flush on abnormal exits
             Runtime.getRuntime().addShutdownHook(new Thread(ExtentManager::flush));
         }
         return extentReports;
