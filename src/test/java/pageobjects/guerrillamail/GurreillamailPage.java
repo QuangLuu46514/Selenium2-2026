@@ -1,62 +1,60 @@
-package pageobjects.guerrillamail;
+package guerrillamail;
 
-import core.element.Element;
-import core.element.Locator;
-
-import common.common.Utilities;
-import common.constant.Constant;
-import common.constant.MailType;
-
+import common.Utilities;
+import constant.Constant;
+import constant.MailType;
+import core.driver.Browser;
+import org.openqa.selenium.By;
 
 public class GurreillamailPage {
 
     // Locators
-	private final Element _btnEdit = new Element(Locator.xpath("//span[@id='inbox-id']"));
-	private final Element _txtEmail = new Element(Locator.xpath("//span[@id='inbox-id']//input"));
-	private final Element _btnSet = new Element(Locator.xpath("//button[@class='save button small']"));
-	private final Element _linkConfirmEmail = new Element(Locator.xpath("//div[@class='email_body']//a"));
+    private final By _btnEdit = By.xpath("//span[@id='inbox-id']");
+    private final By _txtEmail = By.xpath("//span[@id='inbox-id']//input");
+    private final By _btnSet = By.xpath("//button[@class='save button small']");
+    private final By _linkConfirmEmail = By.xpath("//div[@class='email_body']//a");
 
-	// Methods
-	public void setAnEmail(String email) {
-		_btnEdit.click();
-		_txtEmail.type(email);
-		_btnSet.click();
-	}
+    // Methods
+    public void setAnEmail(String email) {
+        Utilities.click(_btnEdit);
+        Utilities.enter(_txtEmail, email);
+        Utilities.click(_btnSet);
+    }
 
-	public void waitAndClickConfirmEmail(MailType mailType) {
-		Utilities.reload();
+    public void waitAndClickConfirmEmail(MailType mailType) {
+        Browser.refresh();
         // Variables
         String _lblMailType = "//tbody[@id='email_list']/tr//td[contains(normalize-space(), '%s')]";
-        Element mailLocator = Element.dynamic(_lblMailType, "Email [%s]", mailType.getText());
+        By mailLocator = By.xpath(String.format(_lblMailType, mailType.getText()));
 
-		long endTime = System.currentTimeMillis() + (Constant.MAX_WAIT_TIMEOUT * 1000);
+        long endTime = System.currentTimeMillis() + (Constant.MAX_WAIT_TIMEOUT * 1000);
 
-		while (System.currentTimeMillis() < endTime) {
+        while (System.currentTimeMillis() < endTime) {
 
-			Utilities.reload();
+            Browser.refresh();
 
-			if (mailLocator.exists()) {
-				mailLocator.click();
-				break;
-			}
-		}
+            if (!Utilities.findElements(mailLocator).isEmpty()) {
+                Utilities.click(mailLocator);
+                break;
+            }
+        }
 
-		_linkConfirmEmail.waitUntilVisible();
-		_linkConfirmEmail.click();
-	}
+        Utilities.waitForVisible(_linkConfirmEmail);
+        Utilities.findElement(_linkConfirmEmail).click();
+    }
 
-	public void activeAccount(String email) {
-		String mailName = email.split("@")[0];
-		Utilities.switchToAndOpened(Constant.GURREILLAMAIL_URL);
-		setAnEmail(mailName);
-		waitAndClickConfirmEmail(MailType.CONFIRM_ACCOUNT);
-		Utilities.switchToLastTab();
-	}
+    public void activeAccount(String email) {
+        String mailName = email.split("@")[0];
+        Browser.openNewTab(Constant.GURREILLAMAIL_URL);
+        setAnEmail(mailName);
+        waitAndClickConfirmEmail(MailType.CONFIRM_ACCOUNT);
+        Browser.switchToLastWindow();
+    }
 
-	public void confirmResetPassword() {
-		Utilities.switchToAndOpened(Constant.GURREILLAMAIL_URL);
-		waitAndClickConfirmEmail(MailType.RESET_PASSWORD);
-		Utilities.switchToLastTab();
-	}
+    public void confirmResetPassword() {
+        Browser.openNewTab(Constant.GURREILLAMAIL_URL);
+        waitAndClickConfirmEmail(MailType.RESET_PASSWORD);
+        Browser.switchToLastWindow();
+    }
 
 }

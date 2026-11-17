@@ -3,17 +3,21 @@ package core.config;
 import core.enums.BrowserType;
 import core.enums.DriverKey;
 import core.enums.RunMode;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
+@Getter
 public final class DriverConfig {
 
     private static final String CONFIG_FILE = "config.properties";
 
     private final RunMode runMode;
     private final String remoteUrl;
+    @Setter
     private BrowserType browser;
     private final boolean headless;
 
@@ -90,26 +94,4 @@ public final class DriverConfig {
                 : value.trim();
     }
 
-
-    public RunMode getRunMode() { return runMode; }
-
-    public String getRemoteUrl() { return remoteUrl; }
-
-    public BrowserType getBrowser() { return browser; }
-
-    public boolean isHeadless() { return headless; }
-
-    public boolean isChromeDisableNotifications() { return chromeDisableNotifications; }
-
-    public String getChromeHeadlessArgument() { return chromeHeadlessArgument; }
-
-    public boolean isFirefoxDisableNotifications() { return firefoxDisableNotifications; }
-
-    public String getFirefoxHeadlessArgument() { return firefoxHeadlessArgument; }
-
-    public boolean isEdgeDisableNotifications() { return edgeDisableNotifications; }
-
-    public String getEdgeHeadlessArgument() { return edgeHeadlessArgument; }
-
-    public void setBrowser(BrowserType browser) { this.browser = browser; }
 }

@@ -1,6 +1,9 @@
 package core.enums;
 
 import org.openqa.selenium.By;
+import core.element.Locator;
+
+/** The locator strategies supported by {@link Locator}; each one knows how to build its Selenium {@link By} */
 
 public enum LocatorType {
     ID, NAME, XPATH, CSS, CLASS_NAME, TAG_NAME, LINK_TEXT, PARTIAL_LINK_TEXT;

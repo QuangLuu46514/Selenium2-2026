@@ -25,6 +25,7 @@
 		<lombok.version>1.18.34</lombok.version>
 		<maven.compiler.plugin.version>3.14.1</maven.compiler.plugin.version>
 		<maven.surefire.plugin.version>3.5.4</maven.surefire.plugin.version>
+		<suiteXmlFile>src/test/resources/suites/testarchitecttraining.xml</suiteXmlFile>
 	</properties>
 
 	<dependencies>
@@ -93,7 +94,7 @@
 				<configuration>
 					<useModulePath>false</useModulePath>
 					<suiteXmlFiles>
-						<suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile>
+						<suiteXmlFile>${suiteXmlFile}</suiteXmlFile>
 					</suiteXmlFiles>
 				</configuration>
 			</plugin>

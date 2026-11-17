@@ -1,7 +1,6 @@
 package core.driver;
 
 import core.config.DriverConfig;
-
 import org.openqa.selenium.MutableCapabilities;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeOptions;
@@ -9,21 +8,16 @@ import org.openqa.selenium.firefox.FirefoxOptions;
 
 public final class BrowserOptionsFactory {
 
-    private BrowserOptionsFactory() {}
-
-    public static MutableCapabilities buildOptions(
-            DriverConfig config) {
-
+    public static MutableCapabilities buildOptions(DriverConfig config) {
         return switch (config.getBrowser()) {
             case CHROME -> buildChromeOptions(config);
-            case EDGE -> buildEdgeOptions(config);
             case FIREFOX -> buildFirefoxOptions(config);
+            case EDGE -> buildEdgeOptions(config);
+            default -> throw new IllegalStateException("Unexpected value: " + config.getBrowser());
         };
     }
 
-    private static ChromeOptions buildChromeOptions(
-            DriverConfig config) {
-
+    private static ChromeOptions buildChromeOptions(DriverConfig config) {
         ChromeOptions options = new ChromeOptions();
 
         if (config.isChromeDisableNotifications()) {
@@ -32,8 +26,7 @@ public final class BrowserOptionsFactory {
 
         if (config.isHeadless()) {
             options.addArguments(
-                    config.getChromeHeadlessArgument()
-            );
+                    config.getChromeHeadlessArgument());
         }
 
         return options;
@@ -41,18 +34,21 @@ public final class BrowserOptionsFactory {
 
     private static FirefoxOptions buildFirefoxOptions(DriverConfig config) {
         FirefoxOptions options = new FirefoxOptions();
+
         if (config.isFirefoxDisableNotifications()) {
-            options.addPreference("dom.webnotifications.enabled", false);
+            options.addPreference(
+                    "dom.webnotifications.enabled", false);
         }
+
         if (config.isHeadless()) {
-            options.addArguments(config.getFirefoxHeadlessArgument());
+            options.addArguments(
+                    config.getFirefoxHeadlessArgument());
         }
+
         return options;
     }
 
-    private static EdgeOptions buildEdgeOptions(
-            DriverConfig config) {
-
+    private static EdgeOptions buildEdgeOptions(DriverConfig config) {
         EdgeOptions options = new EdgeOptions();
 
         if (config.isEdgeDisableNotifications()) {
@@ -61,10 +57,14 @@ public final class BrowserOptionsFactory {
 
         if (config.isHeadless()) {
             options.addArguments(
-                    config.getEdgeHeadlessArgument()
-            );
+                    config.getEdgeHeadlessArgument());
         }
 
         return options;
     }
+
+    private BrowserOptionsFactory() {
+        // Prevent instantiation.
+    }
 }
+

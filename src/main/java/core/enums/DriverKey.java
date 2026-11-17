@@ -1,6 +1,8 @@
 package core.enums;
 
+import lombok.Getter;
 
+@Getter
 public enum DriverKey {
 
     // Driver Configuration
@@ -33,8 +35,6 @@ public enum DriverKey {
     DriverKey(String key) {
         this.key = key;
     }
-
-    public String getKey() { return key; }
 
     @Override
     public String toString() {

@@ -4,9 +4,14 @@ import core.enums.LocatorType;
 import lombok.Getter;
 import org.openqa.selenium.By;
 
+/**
+ * Where to find an element: a locator type and its value, e.g. {@code Locator.id("login-btn")}.
+ *
+ * <p>Immutable, so one Locator can be shared by page objects running in parallel threads.
+ * {@link #toString()} gives a short readable form ("ID=login-btn") for logs and error messages.
+ */
 @Getter
-public final class Locator {
-
+public class Locator {
     private final LocatorType type;
     private final String value;
 
@@ -47,10 +52,16 @@ public final class Locator {
         return new Locator(LocatorType.PARTIAL_LINK_TEXT, text);
     }
 
+    /**
+     * Dynamic XPath: fills the %s placeholders, e.g. dynamicXpath("//a[@data-nav='%s']", "products").
+     */
     public static Locator dynamicXpath(String xpathTemplate, Object... values) {
         return xpath(String.format(xpathTemplate, values));
     }
 
+    /**
+     * The Selenium By used to find the element.
+     */
     public By getBy() {
         return type.toBy(value);
     }
