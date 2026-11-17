@@ -21,10 +21,11 @@ public class OrderReceivedPage extends GeneralPage {
     private static final String ROW_QUANTITY = ORDER_ROW + "//strong[contains(@class,'product-quantity')]";
     private static final String ROW_TOTAL = ORDER_ROW + "//td[contains(@class,'product-total')]";
 
+
     // ---- Elements ----
-    private final Element thankYouMsg = new Element(
-            Locator.xpath("//p[contains(@class,'woocommerce-thankyou-order-received')]"), "Order received message");
+    private final Element thankYouMsg = new Element(Locator.xpath("//p[contains(@class,'woocommerce-thankyou-order-received')]"), "Order received message");
     private final Element orderRows = new Element(Locator.xpath(ORDER_ROWS), "Order details rows");
+    private final Element billingAddress = new Element(Locator.xpath("//section[contains(@class,'woocommerce-customer-details')]//address"), "Order billing address");
 
     // ---- Methods ----
     public OrderReceivedPage waitUntilLoaded() {
@@ -56,5 +57,9 @@ public class OrderReceivedPage extends GeneralPage {
             products.add(new Product(name, price, quantity));
         }
         return products;
+    }
+
+    public String getBillingAddressText() {
+        return billingAddress.getText();
     }
 }
