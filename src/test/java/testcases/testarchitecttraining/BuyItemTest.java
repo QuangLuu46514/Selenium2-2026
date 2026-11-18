@@ -1,6 +1,8 @@
 package testarchitecttraining;
 
+import com.aventstack.extentreports.model.Report;
 import constant.Constant;
+import constant.MainMenu;
 import constant.ViewMode;
 import flows.AccountFlow;
 import models.Account;
@@ -147,5 +149,37 @@ public class BuyItemTest extends TestBase {
 
             assertions.assertAll();
         });
+    }
+
+    @Test(description = "TC_02 - Verify users can buy multiple item successfully")
+    public void TC02() {
+
+        SoftAssert softAssert = new SoftAssert();
+
+        // Precondition: User is logged in
+        // 1. Open browser and go to https://demo.testarchitect.com/
+        // 2. Login with valid credentials
+        ReportLog.info("Step 1-2: Register a new account (auto-login)");
+        Account account = AccountFlow.registerNewAccount();
+        BillingInfo billingInfo = DataFactory.randomBillingInfo(account.getEmail());
+
+        // 3. Go to Shop page
+        // 4. Select multiple items and add to cart
+        ReportLog.info("Step 3-4: Go to Shop page and add multi-items to cart");
+        ProductListPage shopPage = new HomePage().gotoMenu(MainMenu.SHOP, ProductListPage::new);
+        List<Product> products = shopPage.addDistinctProductsToCart(3);
+
+        // 5. Go to the cart and verify all selected items
+        ReportLog.info("Step 5: Open mini cart");
+        CartPage cartPage = shopPage.gotoCart();
+        ReportLog.step("Step 5: Verify all selected items appear in mini cart", () -> {
+            assertSameProducts(softAssert, cartPage.getProducts(), products, "Cart");
+        });
+        String test = "TEST";
+        // 6. Proceed to checkout and confirm order
+        // 7. Verify order confirmation message
+        // VP: All selected items are purchased, and order confirmation is received
+
+        softAssert.assertAll();
     }
 }

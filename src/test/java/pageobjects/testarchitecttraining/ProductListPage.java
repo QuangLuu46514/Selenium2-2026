@@ -11,6 +11,8 @@ import utils.PriceUtils;
 
 import java.math.BigDecimal;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
 
 
 /**
@@ -86,5 +88,17 @@ public class ProductListPage extends GeneralPage {
         int position = Random.randomNumber(1, getProductCount());
         log.info("Add random product to cart at position [{}]", position);
         return addProductToCart(position);
+    }
+
+    /**
+     * Adds the first "count" products of the page (position 1,2,3...) and returns them.
+     * Not random on purpose.
+     */
+    public List<Product> addDistinctProductsToCart(int count) {
+        List<Product> added = new ArrayList<>();
+        for (int position = 1; position <= count; position++) {
+            added.add(addProductToCart(position));
+        }
+        return added;
     }
 }

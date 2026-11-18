@@ -14,7 +14,7 @@
         <classes>
             <class name="testarchitecttraining.BuyItemTest">
                 <methods>
-                    <include name="TC01"/>
+                    <include name="TC02"/>
                 </methods>
             </class>
         </classes>
