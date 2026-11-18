@@ -1,0 +1,44 @@
+package utils;
+
+import constant.Constant;
+import models.BillingInfo;
+
+import static common.Random.randomNumber;
+import static common.Random.randomString;
+
+/**
+ * Creates NEW test data on every call.
+ *
+ * <p>This is the opposite of "static final" data in a Constant class, which is created only once
+ * for the whole run. With parallel tests every test must get its own email, otherwise two tests
+ * try to register the same account.
+ */
+
+public final class DataFactory {
+
+    /**
+     * Example: qluuknguyen_1731345678901@pokemail.net
+     */
+    public static String randomEmail() {
+        return "qluuknguyen" + System.currentTimeMillis() + "@" + Constant.MAIL_DOMAIN;
+    }
+
+    /**
+     * The site builds the username from the email: the part before @.
+     */
+    public static String usernameOf(String email) {
+        return email.substring(0, email.indexOf('@'));
+    }
+
+    public static BillingInfo randomBillingInfo(String email) {
+        return new BillingInfo(
+                "qluu",
+                "knguyen" + randomString(1, 5),
+                Constant.DEFAULT_COUNTRY,
+                randomNumber(100, 999) + " Test Street",
+                "Ho Chi Minh",
+                "10000",
+                "08909" + randomNumber(1000, 9999),
+                email);
+    }
+}
