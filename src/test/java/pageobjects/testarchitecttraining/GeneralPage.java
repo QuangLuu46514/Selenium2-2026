@@ -115,4 +115,18 @@ public class GeneralPage {
         miniCartCheckoutBtn.click();
         return new CheckoutPage();
     }
+
+    public ProductListPage gotoShop() {
+        scrollToTop();
+        Element shopLink = Element.dynamic(MAIN_MENU_LINK, "Header - Shop link", "Shop");
+        shopLink.click();
+        return new ProductListPage();
+    }
+
+    public CartPage gotoCart() {
+        scrollToTop();
+        headerCartLink.click();
+        return new CartPage();
+    }
+
 }

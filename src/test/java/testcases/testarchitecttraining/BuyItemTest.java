@@ -148,4 +148,39 @@ public class BuyItemTest extends TestBase {
             assertions.assertAll();
         });
     }
+
+    @Test(description = "TC_06 - Verify a guest can place an order")
+    public void TC06() {
+        ReportLog.info("Open the home page as a guest");
+        HomePage homePage = new HomePage().open();
+
+        ReportLog.info("Navigate to the Shop page");
+        ProductListPage productListPage = homePage.gotoShop();
+
+        ReportLog.step("Add the first product to the cart", () -> {
+            productListPage.addProductToCart(1);
+        });
+
+        ReportLog.info("Open the Cart page");
+        CartPage cartPage = productListPage.gotoCart();
+
+        ReportLog.info("Proceed from Cart to Checkout");
+        CheckoutPage checkoutPage = cartPage.proceedToCheckout();
+
+        BillingInfo billing = DataFactory.randomBillingInfo("guest@example.com");
+        ReportLog.step("Fill in guest billing details", () -> {
+            checkoutPage.fillBillingDetails(billing);
+        });
+
+        ReportLog.info("Place the order as a guest");
+        OrderReceivedPage orderReceivedPage = checkoutPage.placeOrder();
+
+        ReportLog.step("Verify the order confirmation message", () -> {
+            Assert.assertEquals(
+                    orderReceivedPage.getMessage(),
+                    Constant.ORDER_RECEIVED_MESSAGE,
+                    "Guest order confirmation message is incorrect"
+            );
+        });
+    }
 }
