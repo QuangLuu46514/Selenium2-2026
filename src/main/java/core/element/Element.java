@@ -145,8 +145,10 @@ public class Element {
      * Clears the input field and enters the provided text.
      */
     public Element type(String text) {
-        log.info("Type into [{}]", name);
-        ReportLog.info("Type into [" + name + "]");
+        // Show the typed value in the report, but hide passwords
+        String shown = name.toLowerCase().contains("password") ? "******" : text;
+        log.info("Type '{}' into [{}]", shown, name);
+        ReportLog.info("Type '" + shown + "' into [" + name + "]");
         scrollIntoView();
         WebElement element = findVisibleElement();
         element.clear();
@@ -176,7 +178,7 @@ public class Element {
 
     public Element selectByVisibleText(String text) {
         log.info("Select '{}' in [{}]", text, name);
-        ReportLog.info("Select option in [" + name + "]");
+        ReportLog.info("Select option '" + text + "' in [" + name + "]");
         scrollIntoView();
         new Select(findVisibleElement()).selectByVisibleText(text);
         return this;
