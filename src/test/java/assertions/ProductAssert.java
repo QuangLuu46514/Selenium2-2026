@@ -1,6 +1,7 @@
 package assertions;
 
 import models.Product;
+import org.testng.Assert;
 import org.testng.asserts.SoftAssert;
 
 import java.util.ArrayList;
@@ -8,7 +9,7 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Soft checks on product lists (mini cart, cart, checkout, order).
+ * Checks on product lists (mini cart, cart, checkout, order).
  */
 public class ProductAssert {
     /**
@@ -22,6 +23,13 @@ public class ProductAssert {
     }
 
     /**
+     * Hard-assert version, for steps that only compare product lists
+     */
+    public static void assertSameProducts(List<Product> actual, List<Product> expected, String where) {
+        Assert.assertEquals(prepare(actual), prepare(expected), where + ": products (name, price, quantity)");
+    }
+
+    /**
      * Returns a copy of the list with lowercase names, sorted by name.
      */
     private static List<Product> prepare(List<Product> products) {
@@ -29,7 +37,7 @@ public class ProductAssert {
         for (Product product : products) {
             result.add(new Product(product.getName().toLowerCase(), product.getPrice(), product.getQuantity()));
         }
-        // Product::name means "use the name of the product" - the list is sorted by that value.
+        // Product::getName means "use the name of the product" - the list is sorted by that value.
         result.sort(Comparator.comparing(Product::getName));
         return result;
     }

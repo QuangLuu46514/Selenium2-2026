@@ -2,6 +2,7 @@ package testarchitecttraining;
 
 import core.element.Element;
 import core.element.Locator;
+import lombok.extern.slf4j.Slf4j;
 import models.Product;
 import utils.PriceUtils;
 
@@ -12,6 +13,7 @@ import java.util.List;
 /**
  * The Shopping cart page/
  */
+@Slf4j
 public class CartPage extends GeneralPage {
 
     // ---- Locators ----
@@ -24,6 +26,9 @@ public class CartPage extends GeneralPage {
     // ---- Elements ----
     private final Element cartTable = new Element(Locator.xpath("//table[contains(@class,'woocommerce-cart-form__contents')]"), "Cart table");
     private final Element cartRows = new Element(Locator.xpath(CART_ROWS), "Cart rows");
+    private final Element proceedToCheckoutBtn = new Element(
+            Locator.xpath("//a[contains(@class,'checkout-button')]"), "Proceed to checkout button");
+
 
     // ---- Methods ----
 
@@ -47,5 +52,14 @@ public class CartPage extends GeneralPage {
             products.add(new Product(name, price, Integer.parseInt(quantity)));
         }
         return products;
+    }
+
+    /**
+     * Click Proceed to checkout button
+     */
+    public CheckoutPage proceedToCheckout() {
+        log.info("Click Proceed to checkout button");
+        proceedToCheckoutBtn.scrollIntoView().click();
+        return new CheckoutPage();
     }
 }

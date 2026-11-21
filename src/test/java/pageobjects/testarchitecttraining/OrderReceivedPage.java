@@ -4,6 +4,7 @@ import core.common.constant.TimeoutConstants;
 import core.element.Element;
 import core.element.Locator;
 import lombok.extern.slf4j.Slf4j;
+import models.OrderInfo;
 import models.Product;
 import utils.PriceUtils;
 
@@ -20,12 +21,17 @@ public class OrderReceivedPage extends GeneralPage {
     private static final String ROW_NAME = ORDER_ROW + "//td[contains(@class,'product-name')]";
     private static final String ROW_QUANTITY = ORDER_ROW + "//strong[contains(@class,'product-quantity')]";
     private static final String ROW_TOTAL = ORDER_ROW + "//td[contains(@class,'product-total')]";
+    private static final String OVERVIEW = "//ul[contains(@class,'woocommerce-order-overview')]";
 
 
     // ---- Elements ----
     private final Element thankYouMsg = new Element(Locator.xpath("//p[contains(@class,'woocommerce-thankyou-order-received')]"), "Order received message");
     private final Element orderRows = new Element(Locator.xpath(ORDER_ROWS), "Order details rows");
     private final Element billingAddress = new Element(Locator.xpath("//section[contains(@class,'woocommerce-customer-details')]//address"), "Order billing address");
+    private final Element orderNumber = new Element(Locator.xpath(OVERVIEW + "//li[contains(@class,'woocommerce-order-overview__order')]//strong"), "Order number");
+    private final Element orderDate = new Element(Locator.xpath(OVERVIEW + "//li[contains(@class,'woocommerce-order-overview__date')]//strong"), "Order date");
+    private final Element orderTotal = new Element(Locator.xpath(OVERVIEW + "//li[contains(@class,'woocommerce-order-overview__total')]//strong"), "Order total");
+    private final Element paymentMethod = new Element(Locator.xpath(OVERVIEW + "//li[contains(@class,'woocommerce-order-overview__payment-method')]//strong"), "Payment method");
 
     // ---- Methods ----
     public OrderReceivedPage waitUntilLoaded() {
@@ -38,10 +44,16 @@ public class OrderReceivedPage extends GeneralPage {
         return thankYouMsg.getText().trim();
     }
 
+    /**
+     * How many product lines the order has.
+     */
     public int getProductCount() {
         return orderRows.count();
     }
 
+    /**
+     * Get every row of "Order details", one row = one Product (name, unit price, quantity).
+     */
     public List<Product> getProducts() {
         List<Product> products = new ArrayList<>();
         for (int row = 1; row <= getProductCount(); row++) {
@@ -62,4 +74,12 @@ public class OrderReceivedPage extends GeneralPage {
     public String getBillingAddressText() {
         return billingAddress.getText();
     }
+
+    /**
+     * Get Order number, date, total and payment method from the summary at the top of the page.
+     */
+    public OrderInfo getOrderInfo() {
+        return new OrderInfo(orderNumber.getText(), orderDate.getText(), PriceUtils.parse(orderTotal.getText()), paymentMethod.getText());
+    }
+
 }
