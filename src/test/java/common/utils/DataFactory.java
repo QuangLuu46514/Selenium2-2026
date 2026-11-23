@@ -17,10 +17,18 @@ import static common.Random.randomString;
 public final class DataFactory {
 
     /**
-     * Example: qluuknguyen_1731345678901@pokemail.net
+     * Example: qluuknguyen_1731345678901@mailinator.com
      */
     public static String randomEmail() {
         return "qluuknguyen" + System.currentTimeMillis() + "@" + Constant.MAIL_DOMAIN;
+    }
+
+    /**
+     * A strong password, mixes upper case, lower case, digits and a symbol, 14 characters in total.
+     * Example: Qluu&Knguyen12
+     */
+    public static String randomPassword() {
+        return "Qluu&Knguyen" + randomNumber(10, 99);
     }
 
     /**

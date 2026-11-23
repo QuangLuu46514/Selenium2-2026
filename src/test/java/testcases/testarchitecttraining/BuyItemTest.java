@@ -31,7 +31,7 @@ public class BuyItemTest extends TestBase {
     public void TC01() {
 
         ReportLog.info("Precondition: Register a valid account");
-        Account account = AccountFlow.registerNewAccount();
+        Account account = AccountFlow.registerAndAutoLogin();
         BillingInfo billing = DataFactory.randomBillingInfo(account.getEmail());
 
         ReportLog.info("Open Electronic Components & Supplies");
@@ -168,7 +168,7 @@ public class BuyItemTest extends TestBase {
         // 1. Open browser and go to https://demo.testarchitect.com/
         // 2. Login with valid credentials
         ReportLog.info("Step 1-2: Register a new account (auto-login)");
-        Account account = AccountFlow.registerNewAccount();
+        Account account = AccountFlow.registerAndAutoLogin();
         ReportLog.info("Registered account: " + account.getEmail());
         BillingInfo billing = DataFactory.randomBillingInfo(account.getEmail());
 
@@ -235,11 +235,10 @@ public class BuyItemTest extends TestBase {
         //1. Open browser and go to https://demo.testarchitect.com/
         //2. Login with valid credentials
         ReportLog.step("Step 1-2: Register", () -> {
-            Account account = AccountFlow.registerNewAccount();
+            Account account = AccountFlow.registerAndAutoLogin();
             ReportLog.info("Registered account: " + account.getEmail());
             billing.set(DataFactory.randomBillingInfo(account.getEmail()));
         });
-
 
         //3. Go to Shop page
         ReportLog.step("Step 3: Go to Shop page", () -> homePage.gotoMenu(MainMenu.SHOP));
