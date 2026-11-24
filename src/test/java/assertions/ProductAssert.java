@@ -1,5 +1,6 @@
 package assertions;
 
+import core.report.ReportLog;
 import models.Product;
 import org.testng.Assert;
 import org.testng.asserts.SoftAssert;
@@ -19,6 +20,7 @@ public class ProductAssert {
      */
     public static void assertSameProducts(SoftAssert softAssert, List<Product> actual, List<Product> expected,
                                           String where) {
+        ReportLog.info(where + " - actual products: " + actual);
         softAssert.assertEquals(prepare(actual), prepare(expected), where + ": products (name, price, quantity)");
     }
 
@@ -26,6 +28,7 @@ public class ProductAssert {
      * Hard-assert version, for steps that only compare product lists
      */
     public static void assertSameProducts(List<Product> actual, List<Product> expected, String where) {
+        ReportLog.info(where + " - actual products: " + actual);
         Assert.assertEquals(prepare(actual), prepare(expected), where + ": products (name, price, quantity)");
     }
 

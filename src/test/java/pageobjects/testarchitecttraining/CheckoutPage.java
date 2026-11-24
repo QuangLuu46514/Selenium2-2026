@@ -162,4 +162,18 @@ public class CheckoutPage extends GeneralPage {
         return highlightedField;
     }
 
+    private Element paymentRadio(PaymentMethod method) {
+        return new Element(Locator.id("payment_method_" + method.getId()), "Payment radio [" + method + "]");
+    }
+
+    public PaymentMethod getSelectedPaymentMethod() {
+        waitForOrderReviewUpdated();
+        for (PaymentMethod method : PaymentMethod.values()) {
+            if (paymentRadio(method).isSelected()) {
+                return method;
+            }
+        }
+        throw new IllegalStateException("No payment method is selected");
+    }
+
 }

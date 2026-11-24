@@ -3,12 +3,14 @@ package flows;
 import constant.Constant;
 import core.driver.Browser;
 import core.report.ReportLog;
+import lombok.extern.slf4j.Slf4j;
 import mailinator.MailinatorPage;
 import models.Account;
 import testarchitecttraining.HomePage;
 import testarchitecttraining.MyAccountPage;
 import utils.DataFactory;
 
+@Slf4j
 /**
  * Account steps that many tests need.
  * A "business flow" joins steps of several pages into one action with a business meaning.
@@ -42,8 +44,6 @@ public class AccountFlow {
         String username = DataFactory.usernameOf(email);
         String password = DataFactory.randomPassword();
 
-        ReportLog.info("Register and login with email: " + email);
-
         // Tab 1: TA Demo - My Account page: Register > Log out.
         ReportLog.info("Register and login with email: " + email);
         new HomePage().open().gotoMyAccount().register(email).logout();
@@ -56,7 +56,7 @@ public class AccountFlow {
 
         // Tab 3:  TA Demo - My Account page: set new password and login.
         myAccountPage.setPassword(password);
-        ReportLog.info("Password set from the activation mail");
+        log.debug("Password set from the activation mail: {}", password);
 
         //.Close tab 1 and tab 2, then go back to the only tab left.
         Browser.switchToWindow(0);  // Tab 1

@@ -36,6 +36,7 @@ public class ProductListPage extends GeneralPage {
             + " and contains(@class,'loading')]"), "Products loader");
     private final Element productContainer = new Element(Locator.xpath(PRODUCTS_CONTAINER), "Product container");
     private final Element products = new Element(Locator.xpath(PRODUCTS_CONTAINER + "//div[contains(@class, 'type-product')]"), "Products");
+    private final Element sortOrder = new Element(Locator.css("select.orderby"), "Product sort order");
 
     // ---- Methods ----
     public ViewMode getViewMode() {
@@ -74,6 +75,25 @@ public class ProductListPage extends GeneralPage {
     public BigDecimal getProductPrice(int position) {
         log.info("Get product price at position [{}]", position);
         return PriceUtils.parse(Element.dynamic(PRODUCT_PRICE, "Price of product #%s", position).getText());
+    }
+
+    public void sortByPriceAscending() {
+        sortOrder.selectByVisibleText("Sort by price: low to high");
+        waitForProductsLoaded();
+    }
+
+    public void sortByPriceDescending() {
+        sortOrder.selectByVisibleText("Sort by price: high to low");
+        waitForProductsLoaded();
+    }
+
+    public List<BigDecimal> getDisplayedPrices() {
+        int productCount = getProductCount();
+        List<BigDecimal> prices = new ArrayList<>(productCount);
+        for (int position = 1; position <= productCount; position++) {
+            prices.add(getProductPrice(position));
+        }
+        return prices;
     }
 
     public Product addProductToCart(int position) {

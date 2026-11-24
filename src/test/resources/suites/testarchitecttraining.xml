@@ -14,7 +14,19 @@
         <classes>
             <class name="testarchitecttraining.BuyItemTest">
                 <methods>
+                    <include name="TC01"/>
                     <include name="TC02"/>
+                    <include name="TC03"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    <test name="TC04 - Chrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="testarchitecttraining.ProductSortTest">
+                <methods>
+                    <include name="TC04"/>
                 </methods>
             </class>
         </classes>

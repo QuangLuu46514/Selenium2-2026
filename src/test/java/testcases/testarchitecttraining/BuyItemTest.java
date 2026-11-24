@@ -8,203 +8,220 @@ import core.report.ReportLog;
 import flows.AccountFlow;
 import models.Account;
 import models.BillingInfo;
+import models.OrderInfo;
 import models.Product;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 import utils.DataFactory;
+import utils.PriceUtils;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
+import static assertions.OrderAssert.assertBillingAddress;
 import static assertions.ProductAssert.assertSameProducts;
 import static org.testng.Assert.assertEquals;
-import static utils.TextUtils.normalizeText;
 
 /**
- * Test case list: TC_01, TC_02, TC_03.
+ * Test case list: TC_01, TC_02, TC_03, TC_06.
  */
 
 public class BuyItemTest extends TestBase {
+    private static final int NUMBER_OF_ITEMS = 3;
+
     @Test(description = "TC_01 - Verify users can buy an item successfully")
     public void TC01() {
 
-        ReportLog.info("Precondition: Register a valid account");
-        Account account = AccountFlow.registerAndAutoLogin();
-        BillingInfo billing = DataFactory.randomBillingInfo(account.getEmail());
+        // Defines variable:
+        MyAccountPage myAccountPage = new MyAccountPage();
+        ProductListPage productListPage = new ProductListPage();
+        CheckoutPage checkoutPage = new CheckoutPage();
+        OrderReceivedPage orderReceivedPage = new OrderReceivedPage();
+        AtomicReference<BillingInfo> billing = new AtomicReference<>();
+        List<Product> expectedProducts = new ArrayList<>();
 
-        ReportLog.info("Open Electronic Components & Supplies");
-        ProductListPage productListPage = new HomePage().gotoDepartment(Constant.DEPARTMENT_ELECTRONIC);
-
-        // 1. Open browser and go to https://demo.testarchitect.com/
-        // 2. Login with valid credentials
-        // 3. Navigate to All departments section
-        // 4. Select Electronic Components & Supplies
-        // 5. Verify the items should be displayed as a grid
-
-        ReportLog.step("Verify products are displayed as GRID", () -> {
-            assertEquals(productListPage.getViewMode(), ViewMode.GRID, "Product are not displayed as grid");
+        ReportLog.step("Step 1-2: Navigate to TA Demo and login with valid account", () -> {
+            ReportLog.info("Precondition: Register a valid account");
+            Account account = AccountFlow.registerAndLoginWithPassword();
+            billing.set(DataFactory.randomBillingInfo(account.getEmail()));
         });
 
-        // 6. Switch view to list
-        // 7. Verify the items should be displayed as a list
+        ReportLog.step("Step 3-4: Open Electronic Components & Supplies category page", () -> {
+            myAccountPage.gotoDepartment(Constant.DEPARTMENT_ELECTRONIC);
+        });
 
-        ReportLog.step("Switch to LIST and verify the view", () -> {
+        ReportLog.verify("Step 5: Verify products are displayed as GRID", () -> {
+            ViewMode actualView = productListPage.getViewMode();
+            ReportLog.info("Actual view mode: " + actualView);
+            assertEquals(actualView, ViewMode.GRID, "Default view of the product list:");
+        });
+
+        ReportLog.step("Step 6: Switch view to list", () -> {
             productListPage.switchView(ViewMode.LIST);
-
-            assertEquals(productListPage.getViewMode(), ViewMode.LIST, "Products are not displayed as LIST");
-
         });
 
-        // 8. Select any item randomly to purchase
-        // 9. Click 'Add to Cart'
-        // 10. Go to the cart
-        // 11. Verify item details in mini content
-
-        ReportLog.info("Select a random product and add it to cart");
-
-        Product product = productListPage.addRandomProductToCart();
-        List<Product> expectedProducts = List.of(product);
-
-        ReportLog.step("Verify product details in mini cart", () -> {
-            SoftAssert assertions = new SoftAssert();
-            assertSameProducts(assertions, productListPage.getMiniCartProducts(), expectedProducts, "Product is not displayed in Mini Cart");
-            assertions.assertAll();
+        ReportLog.verify("Step 7: Verify the items should be displayed as a list", () -> {
+            ViewMode actualView = productListPage.getViewMode();
+            ReportLog.info("Actual view mode: " + actualView);
+            assertEquals(actualView, ViewMode.LIST, "Default view of the product list:");
         });
 
-
-        // 12. Click on Checkout
-        // 13. Verify Checkout page displays
-        // 14. Verify item details in order
-        ReportLog.info("Proceed to checkout");
-        CheckoutPage checkoutPage = productListPage.clickMiniCartCheckout();
-
-        ReportLog.step("Verify product details in order summary", () -> {
-            SoftAssert assertions = new SoftAssert();
-
-            assertSameProducts(assertions, checkoutPage.getProducts(), expectedProducts, "Product is not displayed in Your Order Summary");
-            assertions.assertAll();
-
+        ReportLog.step("Step 8-9: Select a random product and add it to cart", () -> {
+            Product product = productListPage.addRandomProductToCart();
+            expectedProducts.add(product);
+            ReportLog.info("Added product: " + product);
         });
 
-        // 15. Fill the billing details with default payment method
-
-        ReportLog.step("Fill billing details", () -> {
-            checkoutPage.fillBillingDetails(billing);
+        ReportLog.verify("Step 10-11: Verify product details in mini cart", () -> {
+            assertSameProducts(productListPage.getMiniCartProducts(), expectedProducts, "Mini Cart");
         });
 
-        // 16. Click on PLACE ORDER, Verify Order status page displays
+        ReportLog.step("Step 12: Proceed to checkout", productListPage::clickMiniCartCheckout);
 
-        ReportLog.info("Place order");
-        OrderReceivedPage orderReceivedPage = checkoutPage.placeOrder();
-
-        ReportLog.step("Verify order confirmation message", () -> {
-            assertEquals(orderReceivedPage.getMessage(), Constant.ORDER_RECEIVED_MESSAGE, "Order confirmation message is not displayed correctly");
+        ReportLog.verify("Step 13-14: Verify product details in Checkout page", () -> {
+            assertSameProducts(checkoutPage.getProducts(), expectedProducts, "Checkout - Your order");
         });
 
-        // 17. Verify the Order details with billing and item information
-
-        ReportLog.step("Verify purchased products in order details", () -> {
-            SoftAssert assertions = new SoftAssert();
-
-            assertSameProducts(assertions, orderReceivedPage.getProducts(), expectedProducts, "Order details are not correct");
-
-            assertions.assertAll();
+        ReportLog.step("Step 15. Fill billing details with default payment method", () -> {
+            checkoutPage.fillBillingDetails(billing.get());
+            ReportLog.info("Payment method: " + checkoutPage.getSelectedPaymentMethod());
         });
-        ReportLog.step("Verify billing details in order", () -> {
-            SoftAssert assertions = new SoftAssert();
 
-            String actualBilling = normalizeText(orderReceivedPage.getBillingAddressText());
-
-            String fullName = billing.getFirstName() + " " + billing.getLastName();
-
-            assertions.assertTrue(
-                    actualBilling.contains(normalizeText(fullName)),
-                    "Billing full name is incorrect"
-            );
-
-            assertions.assertTrue(
-                    actualBilling.contains(normalizeText(billing.getStreetAddress())),
-                    "Billing street address is incorrect"
-            );
-
-            assertions.assertTrue(
-                    actualBilling.contains(normalizeText(billing.getCity())),
-                    "Billing city is incorrect"
-            );
-
-            assertions.assertTrue(
-                    actualBilling.contains(normalizeText(billing.getCountry())),
-                    "Billing country is incorrect"
-            );
-
-            assertions.assertTrue(
-                    actualBilling.contains(normalizeText(billing.getPhoneNumber())),
-                    "Billing phone number is incorrect"
-            );
-
-            assertions.assertTrue(
-                    actualBilling.contains(normalizeText(billing.getEmail())),
-                    "Billing email is incorrect"
-            );
-
-            assertions.assertAll();
+        ReportLog.step("Step 16: Place order", () -> {
+            checkoutPage.placeOrder();
+            OrderInfo order = orderReceivedPage.getOrderInfo();
+            ReportLog.info("Order placed: #" + order.getNumber() + ", total " + order.getTotal()
+                    + ", payment method " + order.getPaymentMethod());
         });
+
+        ReportLog.verify("Step 16: Verify order confirmation message", () -> {
+            String message = orderReceivedPage.getMessage();
+            ReportLog.info("Actual message: " + message);
+            assertEquals(message, Constant.ORDER_RECEIVED_MESSAGE, "Order confirmation message");
+        });
+
+        ReportLog.verify("Step 17: Verify the Order details with billing and item information", () -> {
+            ReportLog.info("Verify purchased products in order details:");
+            assertSameProducts(orderReceivedPage.getProducts(), expectedProducts, "Order details");
+
+            ReportLog.info("Verify order total:");
+            BigDecimal actualTotal = orderReceivedPage.getOrderInfo().getTotal();
+            BigDecimal expectedTotal = PriceUtils.totalOf(expectedProducts);
+            ReportLog.info("Order total: actual " + actualTotal + ", expected " + expectedTotal);
+            assertEquals(actualTotal, expectedTotal, "Order summary: order total");
+
+            ReportLog.info("Verify billing address:");
+            SoftAssert softAssert = new SoftAssert();
+            String actualBillingAdd = orderReceivedPage.getBillingAddressText();
+            ReportLog.info("Actual billing address: " + actualBillingAdd);
+            assertBillingAddress(softAssert, actualBillingAdd, billing.get());
+            softAssert.assertAll();
+        });
+
+        ReportLog.assertAll();
     }
 
-    @Test(description = "TC_02 - Verify users can buy multiple item successfully")
-    public void TC02() {
-
-        //Define Page Objects:
+    @Test(description = "TC_06 - Verify a guest can place an order")
+    public void TC06() {
         HomePage homePage = new HomePage();
         ProductListPage shopPage = new ProductListPage();
         CartPage cartPage = new CartPage();
         CheckoutPage checkoutPage = new CheckoutPage();
         OrderReceivedPage orderReceivedPage = new OrderReceivedPage();
-        List<Product> products = new ArrayList<>();
 
-        // Precondition: User is logged in
-        // 1. Open browser and go to https://demo.testarchitect.com/
-        // 2. Login with valid credentials
-        ReportLog.info("Step 1-2: Register a new account (auto-login)");
-        Account account = AccountFlow.registerAndAutoLogin();
-        ReportLog.info("Registered account: " + account.getEmail());
-        BillingInfo billing = DataFactory.randomBillingInfo(account.getEmail());
+        ReportLog.step("Open the home page as a guest", homePage::open);
 
-        // 3. Go to Shop page
-        ReportLog.step("Step 3: Go to Shop page", () -> homePage.gotoMenu(MainMenu.SHOP));
+        ReportLog.step("Navigate to the Shop page", homePage::gotoShop);
 
-        // 4. Select multiple items and add to cart
-        ReportLog.step("Step 4: Add 3 different products to cart", () -> {
-            products.addAll(shopPage.addDistinctProductsToCart(3));
-            ReportLog.info("Products added: " + products);
+        ReportLog.step("Add the first product to the cart and open the Cart page", () -> {
+            shopPage.addProductToCart(1);
+            shopPage.gotoCart();
         });
 
-        // 5. Go to the cart and verify all selected items
-        ReportLog.step("Step 5: Go to Cart page", shopPage::gotoCart);
-        ReportLog.verify("Step 5: Verify all selected items appear in Cart page", () -> {
-            List<Product> actualProducts = cartPage.getProducts();
-            ReportLog.info("Cart page has " + actualProducts.size() + " products.");
-            assertSameProducts(actualProducts, products, "Cart page");
+        ReportLog.step("Proceed from Cart to Checkout", cartPage::proceedToCheckout);
+
+        BillingInfo billing = DataFactory.randomBillingInfo("guest@example.com");
+        ReportLog.step("Fill in guest billing details", () -> checkoutPage.fillBillingDetails(billing));
+
+        ReportLog.step("Place the order as a guest", checkoutPage::placeOrder);
+
+        ReportLog.verify("Verify the order confirmation message", () -> {
+            assertEquals(
+                    orderReceivedPage.getMessage(),
+                    Constant.ORDER_RECEIVED_MESSAGE,
+                    "Guest order confirmation message is incorrect"
+            );
         });
 
-        // 6. Proceed to checkout and confirm order
-        ReportLog.step("Step 6: Proceed to checkout", cartPage::proceedToCheckout);
-        ReportLog.step("Step 6: Fill billing details", () -> checkoutPage.fillBillingDetails(billing));
-        ReportLog.step("Step 6: Place order", checkoutPage::placeOrder);
+        ReportLog.assertAll();
+    }
 
-        // 7. Verify order confirmation message
-        ReportLog.verify("Step 7: Verify order confirmation message is displayed", () -> {
+    @Test(description = "TC_02 - Verify users can buy multiple item successfully")
+    public void TC02() {
+
+        //Define variable:
+        MyAccountPage myAccountPage = new MyAccountPage();
+        ProductListPage shopPage = new ProductListPage();
+        CartPage cartPage = new CartPage();
+        CheckoutPage checkoutPage = new CheckoutPage();
+        OrderReceivedPage orderReceivedPage = new OrderReceivedPage();
+        AtomicReference<BillingInfo> billing = new AtomicReference<>();
+        List<Product> expectedProducts = new ArrayList<>();
+
+        ReportLog.step("Step 1-2: Navigate to TA Demo and login with valid account", () -> {
+            ReportLog.info("Precondition: Register a valid account");
+            Account account = AccountFlow.registerAndLoginWithPassword();
+            billing.set(DataFactory.randomBillingInfo(account.getEmail()));
+        });
+
+        ReportLog.step("Step 3: Go to Shop page", () -> {
+            myAccountPage.gotoMenu(MainMenu.SHOP);
+        });
+
+        ReportLog.step("Step 4: Select multiple items and add to cart", () -> {
+            expectedProducts.addAll(shopPage.addDistinctProductsToCart(NUMBER_OF_ITEMS));
+            ReportLog.info("Added products: " + expectedProducts);
+        });
+
+        ReportLog.step("Step 5: Go to the cart", shopPage::gotoCart);
+
+        ReportLog.verify("Step 5: Verify all selected items are in the cart", () -> {
+            assertSameProducts(cartPage.getProducts(), expectedProducts, "Cart");
+        });
+
+        ReportLog.step("Step 6: Proceed to checkout and fill billing details", () -> {
+            cartPage.proceedToCheckout();
+            checkoutPage.fillBillingDetails(billing.get());
+            ReportLog.info("Payment method: " + checkoutPage.getSelectedPaymentMethod());
+        });
+
+        ReportLog.step("Step 6: Confirm order", () -> {
+            checkoutPage.placeOrder();
+            OrderInfo order = orderReceivedPage.getOrderInfo();
+            ReportLog.info("Order placed: #" + order.getNumber() + ", total " + order.getTotal()
+                    + ", payment method " + order.getPaymentMethod());
+        });
+
+        ReportLog.verify("Step 7: Verify order confirmation message", () -> {
             String message = orderReceivedPage.getMessage();
             ReportLog.info("Actual message: " + message);
-            assertEquals(message, Constant.ORDER_RECEIVED_MESSAGE,
-                    "Order confirmation message is not displayed correctly");
+            assertEquals(message, Constant.ORDER_RECEIVED_MESSAGE, "Order confirmation message");
         });
 
-        // VP: All selected items are purchased, and order confirmation is received
-        ReportLog.verify("Step 7 VP: Verify all selected products are in the order details", () ->
-                assertSameProducts(orderReceivedPage.getProducts(), products, "Order details"));
+        ReportLog.verify("VP: Verify all selected items are purchased", () -> {
+            ReportLog.info("Verify purchased products in order details:");
+            assertSameProducts(orderReceivedPage.getProducts(), expectedProducts, "Order details");
+
+            ReportLog.info("Verify order total:");
+            BigDecimal actualTotal = orderReceivedPage.getOrderInfo().getTotal();
+            BigDecimal expectedTotal = PriceUtils.totalOf(expectedProducts);
+
+            ReportLog.info("Order total: actual " + actualTotal + ", expected " + expectedTotal);
+            assertEquals(actualTotal, expectedTotal, "Order summary: order total");
+        });
 
         ReportLog.assertAll();
     }
@@ -224,60 +241,65 @@ public class BuyItemTest extends TestBase {
             dataProvider = "paymentMethods")
     public void TC03(PaymentMethod paymentMethod) {
         //Define Page Objects:
-        HomePage homePage = new HomePage();
+        MyAccountPage myAccountPage = new MyAccountPage();
         ProductListPage shopPage = new ProductListPage();
         CheckoutPage checkoutPage = new CheckoutPage();
         OrderReceivedPage orderReceivedPage = new OrderReceivedPage();
-        List<Product> product = new ArrayList<>();
         AtomicReference<BillingInfo> billing = new AtomicReference<>();
+        List<Product> expectedProducts = new ArrayList<>();
 
-        // Precondition: User is logged in
-        //1. Open browser and go to https://demo.testarchitect.com/
-        //2. Login with valid credentials
-        ReportLog.step("Step 1-2: Register", () -> {
-            Account account = AccountFlow.registerAndAutoLogin();
-            ReportLog.info("Registered account: " + account.getEmail());
+        ReportLog.info("Payment method under test: " + paymentMethod.getLabel());
+
+        ReportLog.step("Step 1-2: Navigate to TA Demo and login with valid account", () -> {
+            ReportLog.info("Precondition: Register a valid account");
+            Account account = AccountFlow.registerAndLoginWithPassword();
             billing.set(DataFactory.randomBillingInfo(account.getEmail()));
         });
 
-        //3. Go to Shop page
-        ReportLog.step("Step 3: Go to Shop page", () -> homePage.gotoMenu(MainMenu.SHOP));
-
-        //4. Select an item and add to cart
-        ReportLog.step("Step 4: Add an item to cart", () -> {
-            product.add(shopPage.addRandomProductToCart());
-            ReportLog.info("Product added: " + product);
+        ReportLog.step("Step 3: Go to Shop page", () -> {
+            myAccountPage.gotoMenu(MainMenu.SHOP);
         });
 
-        //5. Go to Checkout page
+        ReportLog.step("Step 4: Select an item and add to cart", () -> {
+            Product product = shopPage.addRandomProductToCart();
+            expectedProducts.add(product);
+            ReportLog.info("Added product: " + product);
+        });
+
         ReportLog.step("Step 5: Go to Checkout page", shopPage::clickMiniCartCheckout);
 
-        //6. Choose a different payment method (Direct bank transfer, Cash on delivery)
-        ReportLog.step("Step 6: Choose a different payment method (Direct bank transfer, Cash on delivery)", () -> {
+        ReportLog.step("Step 6: Fill billing details and choose payment method: " + paymentMethod.getLabel(), () -> {
             checkoutPage.fillBillingDetails(billing.get());
             checkoutPage.selectPaymentMethod(paymentMethod);
         });
 
-        //7. Complete the payment process
-        ReportLog.step("Step 7: Complete the payment process", checkoutPage::placeOrder);
+        ReportLog.verify("Step 6: Verify the chosen payment method is selected", () -> {
+            PaymentMethod actualMethod = checkoutPage.getSelectedPaymentMethod();
+            ReportLog.info("Selected payment method: " + actualMethod);
+            assertEquals(actualMethod, paymentMethod, "Selected payment method on Checkout page");
+        });
 
-        //8. Verify order confirmation message
+        ReportLog.step("Step 7: Complete the payment process", () -> {
+            checkoutPage.placeOrder();
+            OrderInfo order = orderReceivedPage.getOrderInfo();
+            ReportLog.info("Order placed: #" + order.getNumber() + ", total " + order.getTotal()
+                    + ", payment method " + order.getPaymentMethod());
+        });
+
         ReportLog.verify("Step 8: Verify order confirmation message", () -> {
             String message = orderReceivedPage.getMessage();
             ReportLog.info("Actual message: " + message);
-            assertEquals(message, Constant.ORDER_RECEIVED_MESSAGE,
-                    "Order confirmation message is not displayed correctly");
+            assertEquals(message, Constant.ORDER_RECEIVED_MESSAGE, "Order confirmation message");
         });
 
-        //VP: Payment is processed successfully for each available method
-        ReportLog.verify("Step 8 VP: Payment is processed successfully for each available method", () -> {
+        ReportLog.verify("VP: Verify payment is processed with the chosen method", () -> {
             String actualPaymentMethod = orderReceivedPage.getOrderInfo().getPaymentMethod();
-            ReportLog.info("Actual payment method: " + actualPaymentMethod);
-            assertEquals(actualPaymentMethod, paymentMethod.getLabel(), "Payment method on the Order received page is incorrect.");
+            ReportLog.info("Payment method on order: actual " + actualPaymentMethod
+                    + ", expected " + paymentMethod.getLabel());
+            assertEquals(actualPaymentMethod, paymentMethod.getLabel(), "Payment method on Order received page");
 
-            List<Product> actualProduct = orderReceivedPage.getProducts();
-            ReportLog.info("Actual product list: " + actualProduct);
-            assertSameProducts(actualProduct, product, "Order details are not the same");
+            ReportLog.info("Verify purchased product in order details:");
+            assertSameProducts(orderReceivedPage.getProducts(), expectedProducts, "Order details");
         });
 
         ReportLog.assertAll();
