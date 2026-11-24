@@ -1,5 +1,6 @@
 package testarchitecttraining;
 
+import constant.PaymentMethod;
 import core.common.constant.TimeoutConstants;
 import core.element.Element;
 import core.element.Locator;
@@ -99,6 +100,28 @@ public class CheckoutPage extends GeneralPage {
     public OrderReceivedPage placeOrder() {
         clickPlaceOrder();
         return new OrderReceivedPage().waitUntilLoaded();
+    }
+
+    public CheckoutPage selectPaymentMethod(PaymentMethod method) {
+        waitForOrderReviewUpdated();
+        Element methodLbl = new Element(Locator.xpath("//label[@for='payment_method_" + method.getId() + "']"),
+                "Payment method [" + method + "]");
+        methodLbl.scrollIntoView().click();
+        return this;
+    }
+
+    private Element paymentRadio(PaymentMethod method) {
+        return new Element(Locator.id("payment_method_" + method.getId()), "Payment radio [" + method + "]");
+    }
+
+    public PaymentMethod getSelectedPaymentMethod() {
+        waitForOrderReviewUpdated();
+        for (PaymentMethod method : PaymentMethod.values()) {
+            if (paymentRadio(method).isSelected()) {
+                return method;
+            }
+        }
+        throw new IllegalStateException("No payment method is selected");
     }
 
 }

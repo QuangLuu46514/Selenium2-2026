@@ -2,6 +2,8 @@ package constant;
 
 import common.Random;
 
+import java.time.Duration;
+
 /**
  * Fixed values of the TestArchitect demo site
  * Random test data is NOT kept here - see utils.DataFactory.
@@ -11,9 +13,11 @@ public class Constant {
     // ---- URLs ----
     public static final String GURREILLAMAIL_URL = "https://www.guerrillamail.com";
     public static final String BASE_URL = "https://demo.testarchitect.com/";
+    /** Opens a Mailinator public inbox directly. %s is the inbox name (the part of the email before @) */
+    public static final String MAILINATOR_INBOX_URL = "https://www.mailinator.com/v4/public/inboxes.jsp?to=%s";
 
     // ---- Test Data ----
-    public static final String MAIL_DOMAIN = "pokemail.net";
+    public static final String MAIL_DOMAIN = "mailinator.com";
     public static final int MAX_PASSWORD_LENGTH = 20;
     public static final int MIN_PASSWORD_LENGTH = 8;
     public static final String PASSWORD = Random.randomString(MIN_PASSWORD_LENGTH, MAX_PASSWORD_LENGTH);
@@ -22,8 +26,12 @@ public class Constant {
 
     // ---- Expected messages ----
     public static final String ORDER_RECEIVED_MESSAGE = "THANK YOU. YOUR ORDER HAS BEEN RECEIVED.";
+    public static final String ACCOUNT_CREATED_EMAIL_SUBJECT = "Your TestArchitect Sample Website account has been created!";
+    public static final String CLICK_TO_SET_PWD_MESSAGE = "Click here to set your new password.";
 
     // ---- Configuration ---- */
     public static final int TIMEOUT = 30;
     public static final int MAX_WAIT_TIMEOUT = 300;
+    public static final int MAX_MAIL_CHECK_ATTEMPTS = 12;    //how many times to look for the mail.
+    public static final Duration MAX_MAIL_CHECK_INTERVAL = Duration.ofSeconds(5); //how long each look waits.
 }

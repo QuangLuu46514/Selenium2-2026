@@ -99,7 +99,7 @@ public class ProductListPage extends GeneralPage {
     public Product addProductToCart(int position) {
         log.info("Add product to cart at position [{}] ", position);
         Product product = new Product(getProductName(position), getProductPrice(position), 1);
-        Element.dynamic(ADD_TO_CART_BTN, "Add to cart button of product #%s", position).scrollIntoView().click();
+        Element.dynamic(ADD_TO_CART_BTN, "Add to cart button of product #%s", position).scrollIntoView().jsClick();
         Element.dynamic(ADDED_TO_CART_BUTTON, "Added state of product #%s", position).waitUntilPresent(TimeoutConstants.PAGE_LOAD_TIMEOUT);
         return product;
     }
@@ -108,5 +108,17 @@ public class ProductListPage extends GeneralPage {
         int position = Random.randomNumber(1, getProductCount());
         log.info("Add random product to cart at position [{}]", position);
         return addProductToCart(position);
+    }
+
+    /**
+     * Adds the first "count" products of the page (position 1,2,3...) and returns them.
+     * Not random on purpose.
+     */
+    public List<Product> addDistinctProductsToCart(int count) {
+        List<Product> added = new ArrayList<>();
+        for (int position = 1; position <= count; position++) {
+            added.add(addProductToCart(position));
+        }
+        return added;
     }
 }

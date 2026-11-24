@@ -14,7 +14,7 @@ public class ProductSortTest extends TestBase {
     @Test(description = "TC_04 - Verify users can sort items by price")
     public void TC04() {
         ReportLog.step("Precondition: Register and log in with a valid account", () -> {
-            AccountFlow.registerNewAccount();
+            AccountFlow.registerAndAutoLogin();
         });
 
         ReportLog.info("Navigate to the Shop page");

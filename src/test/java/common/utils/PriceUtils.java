@@ -1,7 +1,10 @@
 package utils;
 
+import models.Product;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -45,6 +48,18 @@ public class PriceUtils {
             throw new IllegalArgumentException("No quantity found in text: '" + text + "'");
         }
         return Integer.parseInt(matcher.group(1) != null ? matcher.group(1) : matcher.group(2));
+    }
+
+    /**
+     * Total price of a list of products: sum of (price x quantity) of every product.
+     */
+    public static BigDecimal totalOf(List<Product> products) {
+        BigDecimal total = BigDecimal.ZERO;
+        for (Product product : products) {
+            BigDecimal lineTotal = product.getPrice().multiply(BigDecimal.valueOf(product.getQuantity()));
+            total = total.add(lineTotal);
+        }
+        return total;
     }
 
 }

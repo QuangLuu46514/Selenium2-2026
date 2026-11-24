@@ -1,8 +1,13 @@
 package core.report;
 
 import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.MediaEntityBuilder;
 import com.aventstack.extentreports.markuputils.ExtentColor;
 import com.aventstack.extentreports.markuputils.MarkupHelper;
+import core.utils.ScreenshotUtils;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Utility class to simplify logging test steps, statuses, and details into ExtentReports.
@@ -13,6 +18,9 @@ public class ReportLog {
 
     // ThreadLocal tracks the current active step node for the executing thread
     private static final ThreadLocal<ExtentTest> CURRENT_STEP_NODE = new ThreadLocal<>();
+
+    // Failed verify steps of the current test (one list per thread, safe for parallel run)
+    private static final ThreadLocal<List<String>> FAILED_VERIFICATION = ThreadLocal.withInitial(ArrayList::new);
 
     /**
      * Executes a block of code inside a hierarchical major step (Node)
@@ -38,8 +46,18 @@ public class ReportLog {
             // Automatically mark the node as passed if no exception occurs
             stepNode.pass(MarkupHelper.createLabel("STEP PASSED", ExtentColor.GREEN));
         } catch (Throwable e) {
-            stepNode.fail(MarkupHelper.createLabel("STEP FAILED: " + stepName, ExtentColor.RED));
-            stepNode.fail(e);
+            stepNode.fail(MarkupHelper.createLabel("STEP FAILED", ExtentColor.RED));
+            if (e instanceof AssertionError) {
+                stepNode.fail(e.getMessage());
+            } else {
+                stepNode.fail(e);
+            }
+
+            // Take the screenshot right when the step fails, attach it to this step node.
+            if (previousStep == null) {
+                ScreenshotUtils.capture(stepName).ifPresent(path ->
+                        stepNode.fail("Screenshot", MediaEntityBuilder.createScreenCaptureFromPath(path).build()));
+            }
             throw e;
         } finally {
             if (previousStep == null) {
@@ -48,6 +66,37 @@ public class ReportLog {
                 CURRENT_STEP_NODE.set(previousStep); // Back to the parent step
             }
         }
+    }
+
+    /**
+     * Like step(), but when an ASSERTION fails the step is marked FAILED
+     * and the test keeps going. Call ReportLog.assertAll() at the end of the test.
+     * Other errors (element not found, timeout,...) still stop the test.
+     */
+    public static void verify(String stepName, Runnable check) {
+        try {
+            step(stepName, check);      // step() marks the node FAILED, then re-throws
+        } catch (AssertionError e) {
+            FAILED_VERIFICATION.get().add(stepName + " -> " + e.getMessage());
+        }
+    }
+
+    /**
+     * Fails the test if any verify() step failed.
+     */
+    public static void assertAll() {
+        List<String> failures = new ArrayList<>(FAILED_VERIFICATION.get());
+        FAILED_VERIFICATION.remove();
+        if (!failures.isEmpty()) {
+            throw new AssertionError(failures.size() + " verify step(s) failed:\n" + String.join("\n", failures));
+        }
+    }
+
+    /**
+     * Clears old failures, called when a new test starts.
+     */
+    public static void clearVerification() {
+        FAILED_VERIFICATION.remove();
     }
 
     /**

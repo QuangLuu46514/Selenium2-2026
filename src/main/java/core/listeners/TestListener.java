@@ -8,6 +8,7 @@ import core.common.constant.ReportConstants;
 import core.driver.DriverManager;
 import core.report.ExtentManager;
 import core.report.ExtentTestManager;
+import core.report.ReportLog;
 import core.utils.ScreenshotUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.openqa.selenium.HasCapabilities;
@@ -37,6 +38,7 @@ public class TestListener implements ITestListener, ISuiteListener {
 
     @Override
     public void onTestStart(ITestResult result) {
+        ReportLog.clearVerification();
         String name = buildTestName(result);
         String description = result.getMethod().getDescription();
 

@@ -1,5 +1,6 @@
 package testarchitecttraining;
 
+import constant.MainMenu;
 import core.driver.Browser;
 import core.element.Element;
 import core.element.Locator;
@@ -10,6 +11,7 @@ import utils.PriceUtils;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 @Slf4j
 public class GeneralPage {
@@ -86,6 +88,23 @@ public class GeneralPage {
         return new ProductListPage();
     }
 
+    public void gotoMenu(MainMenu menu) {
+        log.info("Go to Menu [{}]", menu.getMenu());
+        scrollToTop();
+        Element.dynamic(MAIN_MENU_LINK, "Main menu [%s]", menu.getMenu()).click();
+    }
+
+    public <T extends GeneralPage> T gotoMenu(MainMenu menu, Supplier<T> page) {
+        gotoMenu(menu);
+        return page.get();  //NOW create the page object
+    }
+
+    public CartPage gotoCart() {
+        scrollToTop();
+        headerCartLink.click();
+        return new CartPage();
+    }
+
     // ---- Mini Cart ----
     public void openMiniCart() {
         log.info("Open Mini Cart");
@@ -121,12 +140,6 @@ public class GeneralPage {
         Element shopLink = Element.dynamic(MAIN_MENU_LINK, "Header - Shop link", "Shop");
         shopLink.click();
         return new ProductListPage();
-    }
-
-    public CartPage gotoCart() {
-        scrollToTop();
-        headerCartLink.click();
-        return new CartPage();
     }
 
 }
