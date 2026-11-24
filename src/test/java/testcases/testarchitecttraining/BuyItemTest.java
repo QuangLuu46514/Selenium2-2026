@@ -24,10 +24,9 @@ import java.util.concurrent.atomic.AtomicReference;
 import static assertions.OrderAssert.assertBillingAddress;
 import static assertions.ProductAssert.assertSameProducts;
 import static org.testng.Assert.assertEquals;
-import static utils.TextUtils.normalizeText;
 
 /**
- * Test case list: TC_01, TC_02, TC_03.
+ * Test case list: TC_01, TC_02, TC_03, TC_06.
  */
 
 public class BuyItemTest extends TestBase {
@@ -120,6 +119,41 @@ public class BuyItemTest extends TestBase {
             ReportLog.info("Actual billing address: " + actualBillingAdd);
             assertBillingAddress(softAssert, actualBillingAdd, billing.get());
             softAssert.assertAll();
+        });
+
+        ReportLog.assertAll();
+    }
+
+    @Test(description = "TC_06 - Verify a guest can place an order")
+    public void TC06() {
+        HomePage homePage = new HomePage();
+        ProductListPage shopPage = new ProductListPage();
+        CartPage cartPage = new CartPage();
+        CheckoutPage checkoutPage = new CheckoutPage();
+        OrderReceivedPage orderReceivedPage = new OrderReceivedPage();
+
+        ReportLog.step("Open the home page as a guest", homePage::open);
+
+        ReportLog.step("Navigate to the Shop page", homePage::gotoShop);
+
+        ReportLog.step("Add the first product to the cart and open the Cart page", () -> {
+            shopPage.addProductToCart(1);
+            shopPage.gotoCart();
+        });
+
+        ReportLog.step("Proceed from Cart to Checkout", cartPage::proceedToCheckout);
+
+        BillingInfo billing = DataFactory.randomBillingInfo("guest@example.com");
+        ReportLog.step("Fill in guest billing details", () -> checkoutPage.fillBillingDetails(billing));
+
+        ReportLog.step("Place the order as a guest", checkoutPage::placeOrder);
+
+        ReportLog.verify("Verify the order confirmation message", () -> {
+            assertEquals(
+                    orderReceivedPage.getMessage(),
+                    Constant.ORDER_RECEIVED_MESSAGE,
+                    "Guest order confirmation message is incorrect"
+            );
         });
 
         ReportLog.assertAll();
