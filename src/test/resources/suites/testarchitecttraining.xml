@@ -31,4 +31,10 @@
             </class>
         </classes>
     </test>
+    <test name="TC05 - Chrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="testarchitecttraining.OrderHistoryTest"/>
+        </classes>
+    </test>
 </suite>

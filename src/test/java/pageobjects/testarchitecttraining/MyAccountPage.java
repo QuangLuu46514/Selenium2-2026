@@ -16,12 +16,18 @@ public class MyAccountPage extends GeneralPage {
     private final Element registerEmailTxt = new Element(Locator.id("reg_email"), "Register - Email address");
     private final Element registerBtn = new Element(Locator.xpath("//button[@name='register']"), "Register - Register button");
     private final Element logoutLink = new Element(Locator.xpath("//li[contains(@class,'woocommerce-MyAccount-navigation-link--customer-logout')]//a"), "My Account - Logout link");
+    private final Element ordersLink = new Element(Locator.css(".woocommerce-MyAccount-navigation-link--orders a"), "My Account - Orders");
     private final Element newPasswordTxt = new Element(Locator.id("password_1"), "Set password - New password");
     private final Element confirmPasswordTxt = new Element(Locator.id("password_2"), "Set password - Re-enter new password");
     private final Element savePasswordBtn = new Element(Locator.xpath("//form[contains(@class,'lost_reset_password')]//button[@type='submit']"),
             "Set password - Save button");
 
     // ---- Methods ----
+
+    public OrderHistoryPage gotoOrders() {
+        ordersLink.click();
+        return new OrderHistoryPage();
+    }
 
     /**
      * Register a new account. The site logs the new user in right way.
