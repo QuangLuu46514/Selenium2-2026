@@ -126,38 +126,39 @@ public class BuyItemTest extends TestBase {
 
     @Test(description = "TC_06 - Verify a guest can place an order")
     public void TC06() {
-        ReportLog.info("Open the home page as a guest");
-        HomePage homePage = new HomePage().open();
+        HomePage homePage = new HomePage();
+        ProductListPage shopPage = new ProductListPage();
+        CartPage cartPage = new CartPage();
+        CheckoutPage checkoutPage = new CheckoutPage();
+        OrderReceivedPage orderReceivedPage = new OrderReceivedPage();
 
-        ReportLog.info("Navigate to the Shop page");
-        ProductListPage productListPage = homePage.gotoShop();
+        ReportLog.step("Open the home page as a guest", homePage::open);
 
-        ReportLog.step("Add the first product to the cart", () -> {
-            productListPage.addProductToCart(1);
+        ReportLog.step("Navigate to the Shop page", homePage::gotoShop);
+
+        ReportLog.step("Add the first product to the cart and open the Cart page", () -> {
+            shopPage.addProductToCart(1);
+            shopPage.gotoCart();
         });
 
-        ReportLog.info("Open the Cart page");
-        CartPage cartPage = productListPage.gotoCart();
-
-        ReportLog.info("Proceed from Cart to Checkout");
-        CheckoutPage checkoutPage = cartPage.proceedToCheckout();
+        ReportLog.step("Proceed from Cart to Checkout", cartPage::proceedToCheckout);
 
         BillingInfo billing = DataFactory.randomBillingInfo("guest@example.com");
-        ReportLog.step("Fill in guest billing details", () -> {
-            checkoutPage.fillBillingDetails(billing);
-        });
+        ReportLog.step("Fill in guest billing details", () -> checkoutPage.fillBillingDetails(billing));
 
-        ReportLog.info("Place the order as a guest");
-        OrderReceivedPage orderReceivedPage = checkoutPage.placeOrder();
+        ReportLog.step("Place the order as a guest", checkoutPage::placeOrder);
 
-        ReportLog.step("Verify the order confirmation message", () -> {
+        ReportLog.verify("Verify the order confirmation message", () -> {
             assertEquals(
                     orderReceivedPage.getMessage(),
                     Constant.ORDER_RECEIVED_MESSAGE,
                     "Guest order confirmation message is incorrect"
             );
         });
+
+        ReportLog.assertAll();
     }
+
     @Test(description = "TC_02 - Verify users can buy multiple item successfully")
     public void TC02() {
 
