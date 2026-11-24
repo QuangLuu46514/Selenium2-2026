@@ -16,9 +16,7 @@ public class ProductSortTest extends TestBase {
         HomePage homePage = new HomePage();
         ProductListPage shopPage = new ProductListPage();
 
-        ReportLog.step("Precondition: Register and log in with a valid account", () -> {
-            AccountFlow.registerAndAutoLogin();
-        });
+        ReportLog.step("Precondition: Register and log in with a valid account", AccountFlow::registerAndAutoLogin);
 
         ReportLog.step("Navigate to the Shop page", homePage::gotoShop);
 

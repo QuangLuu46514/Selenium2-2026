@@ -23,11 +23,8 @@ public class CheckoutValidationTest extends TestBase {
         ProductListPage shopPage = new ProductListPage();
         CheckoutPage checkoutPage = new CheckoutPage();
 
-        // Precondition: User is at checkout
         ReportLog.step("Precondition: Add item and go to checkout page", () -> {
-//            Account account = AccountFlow.registerAndAutoLogin();
-            Account account = AccountFlow.registerAndLoginWithPassword();
-            ReportLog.info("Registered account: " + account.getEmail() + " / " + account.getPassword());
+            Account account = AccountFlow.registerAndAutoLogin();
             ReportLog.info("Go to Shop page");
             homePage.gotoMenu(MainMenu.SHOP);
             ReportLog.info("Add an item to cart");
@@ -36,20 +33,16 @@ public class CheckoutValidationTest extends TestBase {
             shopPage.clickMiniCartCheckout();
         });
 
-        // 1. Leave mandatory fields (address, payment info) blank
         ReportLog.step("Step 1: Clear mandatory fields (address, payment info)", checkoutPage::clearMandatoryFields);
 
-        // 2. Click 'Confirm Order'
         ReportLog.step("Step 2- Click 'Confirm Order'", checkoutPage::clickPlaceOrder);
 
-        // 3. Verify error message
         ReportLog.verify("Step 3: Verify error messages are shown for missing fields", () -> {
             List<String> errorMessages = checkoutPage.getErrorMessages();
             ReportLog.info("Actual error messages: " + errorMessages);
             assertRequiredFieldErrors(errorMessages);
         });
 
-        // VP:System should highlight missing fields and show an error message
         ReportLog.verify("Step 3 VP: Verify missing fields are highlighted", () -> {
             List<BillingField> actualHighlightedFields = checkoutPage.getHighlightedFields();
             ReportLog.info("Actual highlighted fields: " + actualHighlightedFields);

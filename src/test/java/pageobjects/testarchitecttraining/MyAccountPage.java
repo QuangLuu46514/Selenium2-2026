@@ -1,5 +1,6 @@
 package testarchitecttraining;
 
+import core.common.constant.TimeoutConstants;
 import core.element.Element;
 import core.element.Locator;
 
@@ -33,7 +34,7 @@ public class MyAccountPage extends GeneralPage {
     public MyAccountPage register(String email) {
         registerEmailTxt.type(email);
         registerBtn.click();
-        logoutLink.waitUntilVisible();
+        logoutLink.waitUntilVisible(TimeoutConstants.PAGE_LOAD_TIMEOUT);
         return this;
     }
 
