@@ -31,7 +31,7 @@ public class BuyItemTest extends TestBase {
     public void TC01() {
 
         ReportLog.info("Precondition: Register a valid account");
-        Account account = AccountFlow.registerNewAccount();
+        Account account = AccountFlow.registerAndAutoLogin();
         BillingInfo billing = DataFactory.randomBillingInfo(account.getEmail());
 
         ReportLog.info("Open Electronic Components & Supplies");
