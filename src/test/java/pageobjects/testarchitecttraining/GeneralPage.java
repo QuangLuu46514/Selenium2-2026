@@ -1,5 +1,6 @@
 package testarchitecttraining;
 
+import constant.Constant;
 import constant.MainMenu;
 import core.driver.Browser;
 import core.element.Element;
@@ -49,12 +50,12 @@ public class GeneralPage {
      */
 
     public void dismissNotices() {
-        if (storeNoticeDismissLink.isDisplayed(Duration.ofSeconds(2))) {
+        if (storeNoticeDismissLink.isDisplayed(Constant.QUICK_CHECK_TIMEOUT)) {
             storeNoticeDismissLink.click();
         }
 
         // The cookie notice fades in a few seconds after the page loads, so give it more time.
-        if (cookieOKBtn.isDisplayed(Duration.ofSeconds(5))) {
+        if (cookieOKBtn.isDisplayed(Constant.COOKIE_NOTICE_TIMEOUT)) {
             cookieOKBtn.click();
         }
 
@@ -81,7 +82,7 @@ public class GeneralPage {
         scrollToTop();
         // On the Home Page, the list is already open. On other pages, it opens on mouse over.
         allDepartmentsTitle.hover();
-        if (!departmentLink.isDisplayed(Duration.ofSeconds(2))) {
+        if (!departmentLink.isDisplayed(Constant.QUICK_CHECK_TIMEOUT)) {
             allDepartmentsTitle.click();
         }
         departmentLink.click();
