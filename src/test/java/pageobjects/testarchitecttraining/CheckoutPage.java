@@ -1,6 +1,7 @@
 package testarchitecttraining;
 
 import constant.BillingField;
+import constant.Constant;
 import constant.PaymentMethod;
 import core.common.constant.TimeoutConstants;
 import core.element.Element;
@@ -51,7 +52,7 @@ public class CheckoutPage extends GeneralPage {
     // ---- Methods ----
 
     public void waitForOrderReviewUpdated() {
-        loadingOverlay.isDisplayed(Duration.ofSeconds(3));
+        loadingOverlay.isDisplayed(Constant.LOADER_APPEAR_TIMEOUT);
         loadingOverlay.waitUntilInvisible(TimeoutConstants.PAGE_LOAD_TIMEOUT);
     }
 

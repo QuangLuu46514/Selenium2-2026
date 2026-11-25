@@ -1,6 +1,7 @@
 package testarchitecttraining;
 
 import common.Random;
+import constant.Constant;
 import constant.ViewMode;
 import core.common.constant.TimeoutConstants;
 import core.element.Element;
@@ -57,7 +58,7 @@ public class ProductListPage extends GeneralPage {
 
     public void waitForProductsLoaded() {
         // The loader can show up late, so give it up to 3 seconds to appear before waiting for it to go away.
-        productsLoader.isDisplayed(Duration.ofSeconds(3));
+        productsLoader.isDisplayed(Constant.LOADER_APPEAR_TIMEOUT);
         productsLoader.waitUntilInvisible(TimeoutConstants.PAGE_LOAD_TIMEOUT);
     }
 

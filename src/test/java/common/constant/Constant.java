@@ -34,4 +34,7 @@ public class Constant {
     public static final int MAX_WAIT_TIMEOUT = 300;
     public static final int MAX_MAIL_CHECK_ATTEMPTS = 12;    //how many times to look for the mail.
     public static final Duration MAX_MAIL_CHECK_INTERVAL = Duration.ofSeconds(5); //how long each look waits.
+    public static final Duration QUICK_CHECK_TIMEOUT = Duration.ofSeconds(2);    // store notice, department menu
+    public static final Duration COOKIE_NOTICE_TIMEOUT = Duration.ofSeconds(5);  // cookie notice shows up late
+    public static final Duration LOADER_APPEAR_TIMEOUT = Duration.ofSeconds(3);  // loader / overlay after an action
 }
