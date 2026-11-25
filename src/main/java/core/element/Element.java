@@ -176,6 +176,10 @@ public class Element {
         return findPresentElement().getDomAttribute(attributeName);
     }
 
+    public String getDomProperty(String propertyName) {
+        return findPresentElement().getDomProperty(propertyName);
+    }
+
     public Element selectByVisibleText(String text) {
         log.info("Select '{}' in [{}]", text, name);
         ReportLog.info("Select option '" + text + "' in [" + name + "]");
