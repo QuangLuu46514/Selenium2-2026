@@ -20,6 +20,7 @@ public class OrderHistoryTest extends TestBase {
     public void TC05() {
         MyAccountPage myAccountPage = new MyAccountPage();
         ProductListPage shopPage = new ProductListPage();
+        OrderReceivedPage orderReceivedPage = new OrderReceivedPage();
         OrderHistoryPage orderHistoryPage = new OrderHistoryPage();
         List<OrderInfo> expectedOrders = new ArrayList<>();
         AtomicReference<BillingInfo> billing = new AtomicReference<>();
@@ -48,7 +49,7 @@ public class OrderHistoryTest extends TestBase {
 
         ReportLog.step("Step 4-5: Open order history", () -> {
             ReportLog.info("Step 4: Open My Account");
-            myAccountPage.gotoMyAccount();
+            orderReceivedPage.gotoMyAccount();
 
             ReportLog.info("Step 5: Click Orders in the left navigation");
             myAccountPage.gotoOrders();
