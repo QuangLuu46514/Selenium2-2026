@@ -16,7 +16,7 @@ import static assertions.ProductAssert.assertSameProducts;
 public class CartQuantityTest extends TestBase {
     @Test(description = "TC_09 - Verify users can update quantity of product in cart")
     public void TC09() {
-        HomePage homePage = new HomePage();
+        MyAccountPage myAccountPage = new MyAccountPage();
         ProductListPage shopPage = new ProductListPage();
         CartPage cartPage = new CartPage();
         AtomicReference<Product> selectedProduct = new AtomicReference<>();
@@ -29,7 +29,7 @@ public class CartQuantityTest extends TestBase {
 
         ReportLog.step("Step 3-5: Add a product and open the cart", () -> {
             ReportLog.info("Step 3: Open the Shop");
-            homePage.gotoShop();
+            myAccountPage.gotoShop();
             ReportLog.info("Step 4: Add the first product to the cart");
             selectedProduct.set(shopPage.addProductToCart(1));
             ReportLog.info("Step 5: Open the shopping cart");
