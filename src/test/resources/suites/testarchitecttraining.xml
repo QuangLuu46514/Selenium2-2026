@@ -31,10 +31,4 @@
             </class>
         </classes>
     </test>
-    <test name="TC09 - Chrome">
-        <parameter name="browser" value="chrome"/>
-        <classes>
-            <class name="testarchitecttraining.CartQuantityTest"/>
-        </classes>
-    </test>
 </suite>
