@@ -4,14 +4,11 @@ import core.report.ReportLog;
 import flows.AccountFlow;
 import models.Product;
 import org.testng.annotations.Test;
-import org.testng.asserts.SoftAssert;
-import utils.PriceUtils;
 
 import java.math.BigDecimal;
-import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
-import static assertions.ProductAssert.assertSameProducts;
+import static assertions.CartAssert.assertQuantityAndSubtotal;
 
 public class CartQuantityTest extends TestBase {
     @Test(description = "TC_09 - Verify users can update quantity of product in cart")
@@ -35,13 +32,25 @@ public class CartQuantityTest extends TestBase {
             ReportLog.info("Step 5: Open the shopping cart");
             shopPage.gotoCart();
         });
-        verifyQuantityAndSubtotal(6, cartPage, selectedProduct.get(), 1);
+        ReportLog.verify("Step 6: Verify quantity and subtotal", () -> {
+            ReportLog.info("Step 6: Verify quantity 1 and the product subtotal");
+            Product product = selectedProduct.get();
+            BigDecimal expectedSubtotal = product.getPrice().multiply(BigDecimal.valueOf(1));
+            BigDecimal actualSubtotal = cartPage.waitForSubtotal(1, expectedSubtotal);
+            assertQuantityAndSubtotal(cartPage.getProducts(), product, 1, actualSubtotal, expectedSubtotal);
+        });
 
         ReportLog.step("Step 7: Increase the quantity", () -> {
             ReportLog.info("Step 7: Click Plus on the cart item");
             cartPage.increaseQuantity(1);
         });
-        verifyQuantityAndSubtotal(8, cartPage, selectedProduct.get(), 2);
+        ReportLog.verify("Step 8: Verify quantity and subtotal", () -> {
+            ReportLog.info("Step 8: Verify quantity 2 and the product subtotal");
+            Product product = selectedProduct.get();
+            BigDecimal expectedSubtotal = product.getPrice().multiply(BigDecimal.valueOf(2));
+            BigDecimal actualSubtotal = cartPage.waitForSubtotal(1, expectedSubtotal);
+            assertQuantityAndSubtotal(cartPage.getProducts(), product, 2, actualSubtotal, expectedSubtotal);
+        });
 
         ReportLog.step("Step 9-10: Set and save quantity 4", () -> {
             ReportLog.info("Step 9: Enter 4 in the quantity field");
@@ -49,30 +58,26 @@ public class CartQuantityTest extends TestBase {
             ReportLog.info("Step 10: Click Update Cart");
             cartPage.updateCart();
         });
-        verifyQuantityAndSubtotal(11, cartPage, selectedProduct.get(), 4);
+        ReportLog.verify("Step 11: Verify quantity and subtotal", () -> {
+            ReportLog.info("Step 11: Verify quantity 4 and the product subtotal");
+            Product product = selectedProduct.get();
+            BigDecimal expectedSubtotal = product.getPrice().multiply(BigDecimal.valueOf(4));
+            BigDecimal actualSubtotal = cartPage.waitForSubtotal(1, expectedSubtotal);
+            assertQuantityAndSubtotal(cartPage.getProducts(), product, 4, actualSubtotal, expectedSubtotal);
+        });
 
         ReportLog.step("Step 12: Decrease the quantity", () -> {
             ReportLog.info("Step 12: Click Minus on the cart item");
             cartPage.decreaseQuantity(1);
         });
-        verifyQuantityAndSubtotal(13, cartPage, selectedProduct.get(), 3);
+        ReportLog.verify("Step 13: Verify quantity and subtotal", () -> {
+            ReportLog.info("Step 13: Verify quantity 3 and the product subtotal");
+            Product product = selectedProduct.get();
+            BigDecimal expectedSubtotal = product.getPrice().multiply(BigDecimal.valueOf(3));
+            BigDecimal actualSubtotal = cartPage.waitForSubtotal(1, expectedSubtotal);
+            assertQuantityAndSubtotal(cartPage.getProducts(), product, 3, actualSubtotal, expectedSubtotal);
+        });
 
         ReportLog.assertAll();
-    }
-
-    private void verifyQuantityAndSubtotal(int step, CartPage cartPage, Product product, int quantity) {
-        String label = "Step " + step;
-        ReportLog.verify(label + ": Verify quantity and subtotal", () -> {
-            ReportLog.info(label + ": Verify quantity " + quantity + " and the product subtotal");
-            Product expected = new Product(product.getName(), product.getPrice(), quantity);
-            BigDecimal expectedSubtotal = PriceUtils.totalOf(List.of(expected));
-            BigDecimal actualSubtotal = cartPage.waitForSubtotal(1, expectedSubtotal);
-            ReportLog.info("Product subtotal: actual " + actualSubtotal + ", expected " + expectedSubtotal);
-
-            SoftAssert checks = new SoftAssert();
-            assertSameProducts(checks, cartPage.getProducts(), List.of(expected), "Cart");
-            checks.assertEquals(actualSubtotal, expectedSubtotal, "Product subtotal");
-            checks.assertAll();
-        });
     }
 }
