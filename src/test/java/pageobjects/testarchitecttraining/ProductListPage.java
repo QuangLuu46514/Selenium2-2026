@@ -105,6 +105,11 @@ public class ProductListPage extends GeneralPage {
         return product;
     }
 
+    public ProductDetailPage openProductDetails(int position) {
+        Element.dynamic(PRODUCT_TITLE_LINK, "Product title link #%s", position).click();
+        return new ProductDetailPage();
+    }
+
     public Product addRandomProductToCart() {
         int position = Random.randomNumber(1, getProductCount());
         log.info("Add random product to cart at position [{}]", position);
