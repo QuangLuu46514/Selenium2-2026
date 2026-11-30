@@ -1,6 +1,7 @@
 package testarchitecttraining;
 
 import core.common.constant.TimeoutConstants;
+import core.driver.Browser;
 import core.driver.DriverManager;
 import core.element.Element;
 import core.element.Locator;
@@ -33,6 +34,10 @@ public class CartPage extends GeneralPage {
     private final Element cartRows = new Element(Locator.xpath(CART_ROWS), "Cart rows");
     private final Element proceedToCheckoutBtn = new Element(
             Locator.xpath("//a[contains(@class,'checkout-button')]"), "Proceed to checkout button");
+    private final Element clearCartButton = new Element(
+            Locator.css(".woocommerce-cart-form .clear-cart"), "Clear shopping cart");
+    private final Element emptyCartHeading = new Element(
+            Locator.css(".cart-empty h1"), "Empty cart heading");
     private final Element updateCartButton = new Element(Locator.css("[name='update_cart']"), "Update Cart");
     private final Element updateOverlay = new Element(Locator.css(".woocommerce .blockUI.blockOverlay"), "Cart update overlay");
 
@@ -68,6 +73,15 @@ public class CartPage extends GeneralPage {
         log.info("Click Proceed to checkout button");
         proceedToCheckoutBtn.scrollIntoView().click();
         return new CheckoutPage();
+    }
+
+    public void clearCart() {
+        clearCartButton.click();
+        Browser.acceptAlert();
+    }
+
+    public String getEmptyCartMessage() {
+        return emptyCartHeading.waitUntilVisible().getText();
     }
 
     public void increaseQuantity(int row) {
