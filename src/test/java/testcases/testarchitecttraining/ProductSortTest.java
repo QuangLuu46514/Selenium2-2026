@@ -6,9 +6,9 @@ import flows.AccountFlow;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import java.math.BigDecimal;
 import java.util.Comparator;
-import java.util.List;
+
+import static assertions.ProductAssert.assertPriceOrder;
 
 public class ProductSortTest extends TestBase {
     @Test(description = "TC_04 - Verify users can sort items by price")
@@ -36,11 +36,5 @@ public class ProductSortTest extends TestBase {
         });
 
         ReportLog.assertAll();
-    }
-
-    private void assertPriceOrder(List<BigDecimal> prices, Comparator<BigDecimal> order, String direction) {
-        Assert.assertTrue(prices.size() >= 2, "Expected at least two products to verify price order");
-        List<BigDecimal> expected = prices.stream().sorted(order).toList();
-        Assert.assertEquals(prices, expected, "Product prices should be sorted " + direction);
     }
 }
