@@ -1,13 +1,18 @@
 package testarchitecttraining;
 
+import core.common.constant.TimeoutConstants;
 import core.driver.Browser;
+import core.driver.DriverManager;
 import core.element.Element;
 import core.element.Locator;
 import lombok.extern.slf4j.Slf4j;
 import models.Product;
+import org.openqa.selenium.StaleElementReferenceException;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import utils.PriceUtils;
 
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,6 +38,8 @@ public class CartPage extends GeneralPage {
             Locator.css(".woocommerce-cart-form .clear-cart"), "Clear shopping cart");
     private final Element emptyCartHeading = new Element(
             Locator.css(".cart-empty h1"), "Empty cart heading");
+    private final Element updateCartButton = new Element(Locator.css("[name='update_cart']"), "Update Cart");
+    private final Element updateOverlay = new Element(Locator.css(".woocommerce .blockUI.blockOverlay"), "Cart update overlay");
 
 
     // ---- Methods ----
@@ -53,7 +60,7 @@ public class CartPage extends GeneralPage {
         for (int row = 1; row <= getProductCount(); row++) {
             String name = Element.dynamic(ROW_NAME, "Cart name of row %s", row).getText();
             BigDecimal price = PriceUtils.parse(Element.dynamic(ROW_PRICE, "Cart price of row %s", row).getText());
-            String quantity = Element.dynamic(ROW_QUANTITY, "Cart quantity of row %s", row).getAttribute("value");
+            String quantity = Element.dynamic(ROW_QUANTITY, "Cart quantity of row %s", row).getDomProperty("value");
             products.add(new Product(name, price, Integer.parseInt(quantity)));
         }
         return products;
@@ -75,5 +82,48 @@ public class CartPage extends GeneralPage {
 
     public String getEmptyCartMessage() {
         return emptyCartHeading.waitUntilVisible().getText();
+    }
+
+    public void increaseQuantity(int row) {
+        Element.dynamic(ROW_QUANTITY + "/../span[@class='plus']",
+                "Increase quantity in row %s", row).click();
+        waitForCartUpdate();
+    }
+
+    public void decreaseQuantity(int row) {
+        Element.dynamic(ROW_QUANTITY + "/../span[@class='minus']",
+                "Decrease quantity in row %s", row).click();
+        waitForCartUpdate();
+    }
+
+    public void enterQuantity(int row, int quantity) {
+        Element.dynamic(ROW_QUANTITY, "Cart quantity of row %s", row).type(String.valueOf(quantity));
+    }
+
+    public void updateCart() {
+        updateCartButton.click();
+        waitForCartUpdate();
+    }
+
+    public BigDecimal waitForSubtotal(int row, BigDecimal expectedSubtotal) {
+        Element subtotal = Element.dynamic(CART_ROW + "//td[contains(@class,'product-subtotal')]",
+                "Subtotal of cart row %s", row);
+        return new WebDriverWait(DriverManager.getDriver(), TimeoutConstants.WAIT_TIMEOUT,
+                TimeoutConstants.POLLING_INTERVAL)
+                .ignoring(StaleElementReferenceException.class)
+                .withMessage("Expected cart row " + row + " subtotal to update to " + expectedSubtotal)
+                .until(driver -> {
+                    String text = driver.findElement(subtotal.getBy()).getText();
+                    if (text.isBlank()) {
+                        return null;
+                    }
+                    BigDecimal actualSubtotal = PriceUtils.parse(text);
+                    return actualSubtotal.compareTo(expectedSubtotal) == 0 ? actualSubtotal : null;
+                });
+    }
+
+    private void waitForCartUpdate() {
+        updateOverlay.isDisplayed(Duration.ofSeconds(2));
+        updateOverlay.waitUntilInvisible();
     }
 }
