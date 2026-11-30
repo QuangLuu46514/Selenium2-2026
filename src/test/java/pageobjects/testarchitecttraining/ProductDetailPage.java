@@ -8,6 +8,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class ProductDetailPage extends GeneralPage {
+    private static final String REVIEW_STAR_LINK = "#commentform .stars a.star-%d";
+    private static final String REVIEW_RATING_BY_COMMENT = "//div[@id='comments']//li[.//div[contains(@class,'description')]"
+            + "//p[normalize-space()='%s']]//*[contains(@class,'star-rating')]";
     private static final Pattern REVIEW_COUNT = Pattern.compile("\\((\\d+)\\)");
 
     private final Element reviewsTab = new Element(Locator.id("tab_reviews"), "Reviews tab");
@@ -23,7 +26,7 @@ public class ProductDetailPage extends GeneralPage {
     }
 
     public void submitReview(int stars, String comment) {
-        new Element(Locator.css("#commentform .stars a.star-" + stars), "Review rating").scrollIntoView().click();
+        new Element(Locator.css(REVIEW_STAR_LINK.formatted(stars)), "Review rating").scrollIntoView().click();
         reviewText.type(comment);
         submitReviewButton.click();
     }
@@ -34,9 +37,7 @@ public class ProductDetailPage extends GeneralPage {
     }
 
     public List<String> getReviewRatings(String comment) {
-        return Element.dynamic("//div[@id='comments']//li[.//div[contains(@class,'description')]"
-                        + "//p[normalize-space()='%s']]//*[contains(@class,'star-rating')]",
-                "Rating for review %s", comment).findAll().stream()
+        return Element.dynamic(REVIEW_RATING_BY_COMMENT, "Rating for review %s", comment).findAll().stream()
                 .map(rating -> rating.getAttribute("aria-label"))
                 .toList();
     }
