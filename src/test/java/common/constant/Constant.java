@@ -33,6 +33,17 @@ public class Constant {
     public static final String ACCOUNT_CREATED_EMAIL_SUBJECT = "Your TestArchitect Sample Website account has been created!";
     public static final String CLICK_TO_SET_PWD_MESSAGE = "Click here to set your new password.";
 
+    // ---- Claude-AI: Final exam mock (TC11 - TC15) ----
+    public static final String MY_ACCOUNT_URL = BASE_URL + "my-account/";
+    public static final String LOGIN_USERNAME_REQUIRED_MESSAGE = "Username is required.";
+    public static final String LOGIN_PASSWORD_EMPTY_MESSAGE = "The password field is empty.";
+    /**
+     * Claude-AI: %s is the email used to log in.
+     */
+    public static final String LOGIN_WRONG_PASSWORD_MESSAGE = "The password you entered for the email address %s is incorrect.";
+    public static final String NO_PRODUCTS_FOUND_MESSAGE = "No products were found";
+    public static final String ADDRESS_CHANGED_MESSAGE = "Address changed successfully.";
+
     // ---- Configuration ---- */
     public static final int TIMEOUT = 30;
     public static final int MAX_WAIT_TIMEOUT = 300;

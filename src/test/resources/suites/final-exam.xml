@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!-- Claude-AI: suite for FINAL EXAM tests only. Exercise tests stay in testarchitecttraining.xml -->
+<suite name="Final Exam Test Suite"
+       verbose="1" thread-count="1">
+
+    <listeners>
+        <listener class-name="core.listeners.TestListener"/>
+    </listeners>
+
+    <test name="FINAL TC01 - Chrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="finalexam.FinalBuyItemTest">
+                <methods>
+                    <include name="TC01"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Claude-AI: final exam mock - TC11 to TC15 -->
+    <test name="FINAL TC11 - Chrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="finalexam.FinalLoginTest">
+                <methods>
+                    <include name="TC11"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="FINAL TC12 - Chrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="finalexam.FinalSearchTest">
+                <methods>
+                    <include name="TC12"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="FINAL TC13 - Chrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="finalexam.FinalAddressTest">
+                <methods>
+                    <include name="TC13"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="FINAL TC14 - Chrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="finalexam.FinalProductDetailTest">
+                <methods>
+                    <include name="TC14"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="FINAL TC15 - Chrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="finalexam.FinalSaleProductTest">
+                <methods>
+                    <include name="TC15"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Claude-AI: add the next final test cases below, one <test> block per case or per suite -->
+</suite>

@@ -199,4 +199,26 @@ public class CheckoutPage extends GeneralPage {
         throw new IllegalStateException("No payment method is selected");
     }
 
+    // ---- Claude-AI: Final exam mock (TC13) ----
+
+    /**
+     * Claude-AI: Reads what is already filled in the billing form.
+     * getDomProperty("value") returns the CURRENT value of an input box (what the user sees).
+     * State is not read (null) because the final tests use Vietnam, which has no state field.
+     */
+    public BillingInfo getFilledBillingInfo() {
+        log.info("Get the values already filled in the billing form");
+        waitForOrderReviewUpdated();
+        String country = Element.dynamic(DROPDOWN_SELECTED_VALUE_ID, "Dropdown [%s]", "billing_country").getText();
+        return new BillingInfo(
+                firstNameTxt.getDomProperty("value"),
+                lastNameTxt.getDomProperty("value"),
+                country,
+                streetAddressTxt.getDomProperty("value"),
+                cityTxt.getDomProperty("value"),
+                null,
+                zipCodeTxt.getDomProperty("value"),
+                phoneTxt.getDomProperty("value"),
+                emailTxt.getDomProperty("value"));
+    }
 }

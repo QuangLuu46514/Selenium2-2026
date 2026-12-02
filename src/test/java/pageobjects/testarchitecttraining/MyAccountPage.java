@@ -1,6 +1,8 @@
 package testarchitecttraining;
 
+import constant.Constant;
 import core.common.constant.TimeoutConstants;
+import core.driver.Browser;
 import core.element.Element;
 import core.element.Locator;
 
@@ -22,6 +24,10 @@ public class MyAccountPage extends GeneralPage {
     private final Element confirmPasswordTxt = new Element(Locator.id("password_2"), "Set password - Re-enter new password");
     private final Element savePasswordBtn = new Element(Locator.xpath("//form[contains(@class,'lost_reset_password')]//button[@type='submit']"),
             "Set password - Save button");
+
+    // ---- Claude-AI: Final exam mock (TC11, TC13) ----
+    private final Element loginErrorMessage = new Element(Locator.xpath("//ul[contains(@class,'woocommerce-error')]/li"), "Login - Error message");
+    private final Element addressesLink = new Element(Locator.xpath("//li[contains(@class,'woocommerce-MyAccount-navigation-link--edit-address')]//a"), "My Account - Addresses");
 
     // ---- Methods ----
 
@@ -81,4 +87,51 @@ public class MyAccountPage extends GeneralPage {
         return this;
     }
 
+    // ---- Claude-AI: Final exam mock (TC11, TC13) ----
+
+    /**
+     * Claude-AI: Opens the My Account page by URL and waits for the Login form.
+     * Opening the page again clears the error message of the last login attempt,
+     * so the next check never reads an OLD error message.
+     */
+    public MyAccountPage openLoginPage() {
+        Browser.navigateTo(Constant.MY_ACCOUNT_URL);
+        return waitForLoginForm();
+    }
+
+    /**
+     * Claude-AI: Fills the Login form and clicks Log in, but does NOT wait to be logged in.
+     * Use it when the login is expected to FAIL (blank fields, wrong password).
+     * For a normal login, use login() instead.
+     */
+    public MyAccountPage submitLogin(String usernameOrEmail, String password) {
+        usernameTxt.type(usernameOrEmail);
+        passwordTxt.type(password);
+        loginBtn.click();
+        return this;
+    }
+
+    /**
+     * Claude-AI: Text of the red error box above the Login form,
+     * e.g. "Error: Username is required."
+     */
+    public String getLoginErrorMessage() {
+        return loginErrorMessage.waitUntilVisible().getText();
+    }
+
+    /**
+     * Claude-AI: The Logout link is only shown when the user is logged in.
+     * Waits a short time (2 seconds), never throws.
+     */
+    public boolean isLoggedIn() {
+        return logoutLink.isDisplayed(Constant.QUICK_CHECK_TIMEOUT);
+    }
+
+    /**
+     * Claude-AI: Clicks "Addresses" in the left navigation.
+     */
+    public AddressPage gotoAddresses() {
+        addressesLink.click();
+        return new AddressPage();
+    }
 }
