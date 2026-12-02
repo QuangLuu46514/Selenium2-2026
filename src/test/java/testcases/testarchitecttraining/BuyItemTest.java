@@ -46,7 +46,7 @@ public class BuyItemTest extends TestBase {
         ReportLog.step("Step 1-2: Navigate to TA Demo and login with valid account", () -> {
             ReportLog.info("Precondition: Register a valid account");
             Account account = AccountFlow.registerAndLoginWithPassword();
-            billing.set(DataFactory.randomBillingInfo(account.getEmail()));
+            billing.set(DataFactory.randomVnBillingInfo(account.getEmail()));
         });
 
         ReportLog.step("Step 3-4: Open Electronic Components & Supplies category page", () -> {
@@ -143,7 +143,7 @@ public class BuyItemTest extends TestBase {
 
         ReportLog.step("Proceed from Cart to Checkout", cartPage::proceedToCheckout);
 
-        BillingInfo billing = DataFactory.randomBillingInfo("guest@example.com");
+        BillingInfo billing = DataFactory.randomVnBillingInfo("guest@example.com");
         ReportLog.step("Fill in guest billing details", () -> checkoutPage.fillBillingDetails(billing));
 
         ReportLog.step("Place the order as a guest", checkoutPage::placeOrder);
@@ -174,7 +174,7 @@ public class BuyItemTest extends TestBase {
         ReportLog.step("Step 1-2: Navigate to TA Demo and login with valid account", () -> {
             ReportLog.info("Precondition: Register a valid account");
             Account account = AccountFlow.registerAndLoginWithPassword();
-            billing.set(DataFactory.randomBillingInfo(account.getEmail()));
+            billing.set(DataFactory.randomVnBillingInfo(account.getEmail()));
         });
 
         ReportLog.step("Step 3: Go to Shop page", () -> {
@@ -253,7 +253,7 @@ public class BuyItemTest extends TestBase {
         ReportLog.step("Step 1-2: Navigate to TA Demo and login with valid account", () -> {
             ReportLog.info("Precondition: Register a valid account");
             Account account = AccountFlow.registerAndLoginWithPassword();
-            billing.set(DataFactory.randomBillingInfo(account.getEmail()));
+            billing.set(DataFactory.randomVnBillingInfo(account.getEmail()));
         });
 
         ReportLog.step("Step 3: Go to Shop page", () -> {

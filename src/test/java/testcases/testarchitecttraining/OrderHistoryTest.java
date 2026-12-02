@@ -28,7 +28,7 @@ public class OrderHistoryTest extends TestBase {
         ReportLog.step("Step 1: Prepare a logged-in account", () -> {
             ReportLog.info("Step 1: Register a test account and log in");
             Account account = AccountFlow.registerAndAutoLogin();
-            billing.set(DataFactory.randomBillingInfo(account.getEmail()));
+            billing.set(DataFactory.randomVnBillingInfo(account.getEmail()));
         });
 
         ReportLog.step("Step 2-3: Place two orders", () -> {

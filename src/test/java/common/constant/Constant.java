@@ -13,7 +13,9 @@ public class Constant {
     // ---- URLs ----
     public static final String GURREILLAMAIL_URL = "https://www.guerrillamail.com";
     public static final String BASE_URL = "https://demo.testarchitect.com/";
-    /** Opens a Mailinator public inbox directly. %s is the inbox name (the part of the email before @) */
+    /**
+     * Opens a Mailinator public inbox directly. %s is the inbox name (the part of the email before @)
+     */
     public static final String MAILINATOR_INBOX_URL = "https://www.mailinator.com/v4/public/inboxes.jsp?to=%s";
 
     // ---- Test Data ----
@@ -23,6 +25,8 @@ public class Constant {
     public static final String PASSWORD = Random.randomString(MIN_PASSWORD_LENGTH, MAX_PASSWORD_LENGTH);
     public static final String DEPARTMENT_ELECTRONIC = "Electronic Components & Supplies";
     public static final String DEFAULT_COUNTRY = "Vietnam";
+    public static final String US_COUNTRY = "United States (US)";
+    public static final String STORE_COUNTRY = US_COUNTRY;
 
     // ---- Expected messages ----
     public static final String ORDER_RECEIVED_MESSAGE = "THANK YOU. YOUR ORDER HAS BEEN RECEIVED.";

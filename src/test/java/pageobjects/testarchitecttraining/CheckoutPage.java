@@ -4,17 +4,17 @@ import constant.BillingField;
 import constant.Constant;
 import constant.PaymentMethod;
 import core.common.constant.TimeoutConstants;
+import core.driver.Browser;
 import core.element.Element;
 import core.element.Locator;
+import core.report.ReportLog;
 import lombok.extern.slf4j.Slf4j;
 import models.BillingInfo;
 import models.Product;
-import org.openqa.selenium.Keys;
 import utils.PriceUtils;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,6 +33,8 @@ public class CheckoutPage extends GeneralPage {
     private static final String ERROR_MESSAGES = "//ul[@class='woocommerce-error']/li";
     private static final String ERROR_MESSAGE = "(" + ERROR_MESSAGES + ")[%s]";
     private static final String FIELD_ROW = "//p[@id='%s_field']";
+    private static final String DROPDOWN_SELECTED_VALUE_ID = "//span[@id='select2-%s-container']";
+    private static final String DROPDOWN_OPTION = "//li[contains(@class,'select2-results__option') and normalize-space()='%s']";
 
     // ---- Elements ----
     private final Element loadingOverlay = new Element(Locator.xpath("//div[contains(@class,'blockUI') and contains(@class,'blockOverlay')]"), "Loading overlay on Your order block");
@@ -44,10 +46,12 @@ public class CheckoutPage extends GeneralPage {
     private final Element zipCodeTxt = new Element(Locator.id("billing_postcode"), "Billing - ZIP code");
     private final Element phoneTxt = new Element(Locator.id("billing_phone"), "Billing - Phone");
     private final Element emailTxt = new Element(Locator.id("billing_email"), "Billing - Email");
-    private final Element countryCbb = new Element(Locator.id("select2-billing_country-container"), "Billing - Country");
-    private final Element countrySearchTxt = new Element(Locator.xpath("//input[@class='select2-search__field']"), "Billing - Country search");
+    private final Element stateCbb = new Element(Locator.id("select2-billing_state-container"), "Billing - State");
     private final Element placeOrderButton = new Element(Locator.id("place_order"), "Place order button");
     private final Element errorMessages = new Element(Locator.xpath(ERROR_MESSAGES), "Checkout error messages");
+    private final Element dropdownSearchBox = new Element(Locator.xpath("//span[contains(@class,'select2-container--open')]"
+            + "//input[contains(@class,'select2-search__field')]"),
+            "Dropdown search box");
 
     // ---- Methods ----
 
@@ -82,18 +86,36 @@ public class CheckoutPage extends GeneralPage {
     public CheckoutPage fillBillingDetails(BillingInfo billingInfo) {
         firstNameTxt.type(billingInfo.getFirstName());
         lastNameTxt.type(billingInfo.getLastName());
+        selectFromDropdown("billing_country", billingInfo.getCountry());
+        waitForOrderReviewUpdated();
         streetAddressTxt.type(billingInfo.getStreetAddress());
         cityTxt.type(billingInfo.getCity());
+        // The state dropdown depends on the country: US shows it, VN does not.
+        if (billingInfo.getState() != null && stateCbb.isDisplayed()) {
+            selectFromDropdown("billing_state", billingInfo.getState());
+            waitForOrderReviewUpdated();
+        }
         zipCodeTxt.type(billingInfo.getZipCode());
         phoneTxt.type(billingInfo.getPhoneNumber());
         emailTxt.type(billingInfo.getEmail());
-        // Pick the country LAST. On Firefox the country dropdown keeps the keyboard focus after it closes,
-        // so the fields typed after it stayed empty.
-        countryCbb.click();
-        countrySearchTxt.waitUntilVisible().type(billingInfo.getCountry()).sendKeys(Keys.ENTER);
-        countrySearchTxt.waitUntilInvisible();
         waitForOrderReviewUpdated();
         return this;
+    }
+
+    public void selectFromDropdown(String fieldId, String optionText) {
+        Element selectedValue = Element.dynamic(DROPDOWN_SELECTED_VALUE_ID, "Dropdown [%s]", fieldId);
+        if (selectedValue.getText().equalsIgnoreCase(optionText)) {
+            ReportLog.info("Dropdown [" + fieldId + "] already has [" + optionText + " ], skip");
+            return; //already selected - changing the country again would only reload the form
+        }
+        selectedValue.click();
+        dropdownSearchBox.type(optionText);
+        Element.dynamic(DROPDOWN_OPTION, "Dropdown option [%s]", optionText).click();
+        dropdownSearchBox.waitUntilInvisible();
+        // On Firefox, the text typed into the next field went into the dropdown instead.
+        // Then take the focus away.
+        Browser.executeScript("document.activeElement.blur()");
+        ReportLog.info("Selected [" + optionText + "] in dropdown [" + fieldId + "]");
     }
 
     public CheckoutPage clickPlaceOrder() {
