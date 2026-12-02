@@ -253,7 +253,7 @@ public class BuyItemTest extends TestBase {
         ReportLog.step("Step 1-2: Navigate to TA Demo and login with valid account", () -> {
             ReportLog.info("Precondition: Register a valid account");
             Account account = AccountFlow.registerAndLoginWithPassword();
-            billing.set(DataFactory.randomVnBillingInfo(account.getEmail()));
+            billing.set(DataFactory.randomUsBillingInfo(account.getEmail()));
         });
 
         ReportLog.step("Step 3: Go to Shop page", () -> {
