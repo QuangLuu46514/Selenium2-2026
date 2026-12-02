@@ -11,7 +11,7 @@ public class BillingInfo {
     private String country;
     private String streetAddress;
     private String city;
-    //    private String state;
+    private String state;
     private String zipCode;
     private String phoneNumber;
     private String email;

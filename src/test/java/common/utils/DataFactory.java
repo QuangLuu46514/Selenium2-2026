@@ -38,15 +38,29 @@ public final class DataFactory {
         return email.substring(0, email.indexOf('@'));
     }
 
-    public static BillingInfo randomBillingInfo(String email) {
+    public static BillingInfo randomVnBillingInfo(String email) {
         return new BillingInfo(
                 "qluu",
                 "knguyen" + randomString(1, 5),
                 Constant.DEFAULT_COUNTRY,
                 randomNumber(100, 999) + " Test Street",
                 "Ho Chi Minh",
+                null,
                 "10000",
                 "08909" + randomNumber(1000, 9999),
+                email);
+    }
+
+    public static BillingInfo randomUsBillingInfo(String email) {
+        return new BillingInfo(
+                "qluu",
+                "knguyen" + randomString(1, 5),
+                Constant.US_COUNTRY,
+                randomNumber(100, 999) + " Test Street",
+                "New York",
+                "New York",
+                "10001",
+                "(212) 009-" + randomNumber(1000, 9999),
                 email);
     }
 }
