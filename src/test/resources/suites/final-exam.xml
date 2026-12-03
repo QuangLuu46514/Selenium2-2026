@@ -9,6 +9,30 @@
         <listener class-name="core.listeners.TestListener"/>
     </listeners>
 
+    <!-- Claude-AI: FINAL EXAM questions -->
+    <test name="FINAL Q1 - Chrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="finalexam.FinalRegisteredUserOrderTest">
+                <methods>
+                    <include name="Q1"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="FINAL Q2 - Chrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="finalexam.FinalGuestCheckoutTest">
+                <methods>
+                    <include name="Q2"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Claude-AI: sample and mock exam cases -->
     <test name="FINAL TC01 - Chrome">
         <parameter name="browser" value="chrome"/>
         <classes>

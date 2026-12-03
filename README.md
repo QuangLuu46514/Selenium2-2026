@@ -109,7 +109,7 @@ mvn "-DsuiteXmlFile=src/test/resources/suites/final-exam.xml" test
 Run one final test case.
 
 ```sh
-mvn "-Dtest=finalexam.FinalBuyItemTest#TC01" test
+mvn "-Dtest=finalexam.FinalRegisteredUserOrderTest#Q1" test
 ```
 
 In IntelliJ IDEA, right-click `final-exam.xml` and choose **Run**.
@@ -118,6 +118,8 @@ In IntelliJ IDEA, right-click `final-exam.xml` and choose **Run**.
 
 | ID | Test method | Scenario |
 | --- | --- | --- |
+| FINAL Q1 | `FinalRegisteredUserOrderTest.Q1` | Exam: a new user buys a random item with a random payment method and finds the order in order history |
+| FINAL Q2 | `FinalGuestCheckoutTest.Q2` | Exam: a guest buys 2 items, gets errors for blank mandatory fields, then completes the order |
 | FINAL TC01 | `FinalBuyItemTest.TC01` | Sample: buy one item while signed in (same flow as exercise TC01) |
 | FINAL TC11 | `FinalLoginTest.TC11` | Mock: error messages for blank username, blank password, and wrong password |
 | FINAL TC12 | `FinalSearchTest.TC12` | Mock: search by keyword, then search a keyword with no results |

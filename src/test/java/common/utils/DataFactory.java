@@ -1,6 +1,7 @@
 package utils;
 
 import constant.Constant;
+import constant.PaymentMethod;
 import models.BillingInfo;
 
 import static common.Random.randomNumber;
@@ -62,5 +63,15 @@ public final class DataFactory {
                 "10001",
                 "(212) 009-" + randomNumber(1000, 9999),
                 email);
+    }
+
+    /**
+     * Claude-AI: Picks one payment method at random: Direct bank transfer, Check payments or Cash on delivery.
+     * PaymentMethod.values() returns all methods of the enum as an array,
+     * randomNumber(3) returns 0, 1 or 2 - the index of one method in that array.
+     */
+    public static PaymentMethod randomPaymentMethod() {
+        PaymentMethod[] methods = PaymentMethod.values();
+        return methods[randomNumber(methods.length)];
     }
 }
