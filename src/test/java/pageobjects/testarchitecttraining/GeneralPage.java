@@ -9,7 +9,6 @@ import lombok.extern.slf4j.Slf4j;
 import models.Product;
 import utils.PriceUtils;
 
-import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
@@ -42,12 +41,6 @@ public class GeneralPage {
     private final Element miniCart = new Element(Locator.xpath(MINI_CART), "Mini cart");
     private final Element miniCartCheckoutBtn = new Element(Locator.xpath(MINI_CART + "//a[contains(@class,'btn-checkout')]"), "Mini cart - Checkout button");
     private final Element miniCartItems = new Element(Locator.xpath(MINI_CART_ITEMS), "Mini cart items");
-
-    // ---- Claude-AI: Final exam mock (TC12, TC14) ----
-    private final Element headerSearchTxt = new Element(Locator.xpath(HEADER + "//form[@role='search']//input[@name='s']"), "Header - Search box");
-    private final Element headerSearchBtn = new Element(Locator.xpath(HEADER + "//form[@role='search']//button[@type='submit']"), "Header - Search button");
-    private final Element miniCartSubtotal = new Element(Locator.xpath(MINI_CART + "//div[contains(@class,'woocommerce-mini-cart__total')]"
-            + "//span[contains(@class,'woocommerce-Price-amount')]"), "Mini cart - Subtotal");
 
 
     // ---- Methods: Notices handle ----
@@ -150,26 +143,4 @@ public class GeneralPage {
         return new ProductListPage();
     }
 
-    // ---- Claude-AI: Final exam mock (TC12, TC14) ----
-
-    /**
-     * Claude-AI: Types a keyword into the Search box on the header and clicks the Search button.
-     * Then waits until the Search Results page for that keyword is shown.
-     */
-    public SearchResultPage searchProduct(String keyword) {
-        log.info("Search product with keyword [{}]", keyword);
-        scrollToTop();
-        headerSearchTxt.type(keyword);
-        headerSearchBtn.click();
-        return new SearchResultPage().waitUntilLoaded(keyword);
-    }
-
-    /**
-     * Claude-AI: Reads the Subtotal at the bottom of the mini cart, e.g. "$580.00" -> 580.00
-     */
-    public BigDecimal getMiniCartSubtotal() {
-        log.info("Get Mini Cart subtotal");
-        openMiniCart();
-        return PriceUtils.parse(miniCartSubtotal.getText());
-    }
 }

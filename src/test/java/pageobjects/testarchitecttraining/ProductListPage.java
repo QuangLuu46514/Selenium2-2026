@@ -8,7 +8,6 @@ import core.element.Element;
 import core.element.Locator;
 import lombok.extern.slf4j.Slf4j;
 import models.Product;
-import models.SaleProduct;
 import utils.PriceUtils;
 
 import java.math.BigDecimal;
@@ -39,17 +38,6 @@ public class ProductListPage extends GeneralPage {
     private final Element productContainer = new Element(Locator.xpath(PRODUCTS_CONTAINER), "Product container");
     private final Element products = new Element(Locator.xpath(PRODUCTS_CONTAINER + "//div[contains(@class, 'type-product')]"), "Products");
     private final Element sortOrder = new Element(Locator.css("select.orderby"), "Product sort order");
-
-    // ---- Claude-AI: Final exam mock (TC15) ----
-    // A product card on sale has the badge <span class="onsale">Sale</span>.
-    // [.//span[...]] means: keep only the cards that HAVE this badge inside.
-    private static final String SALE_PRODUCTS = PRODUCTS_CONTAINER + "//div[contains(@class,'type-product')][.//span[contains(@class,'onsale')]]";
-    private static final String SALE_PRODUCT = "(" + SALE_PRODUCTS + ")[%s]";
-    private static final String SALE_PRODUCT_NAME = SALE_PRODUCT + "//h2[contains(@class,'product-title')]/a";
-    // The old price is inside <del> (crossed out), the sale price is inside <ins>.
-    private static final String SALE_PRODUCT_OLD_PRICE = SALE_PRODUCT + "//span[@class='price']/del";
-    private static final String SALE_PRODUCT_NEW_PRICE = SALE_PRODUCT + "//span[@class='price']/ins";
-    private final Element saleProducts = new Element(Locator.xpath(SALE_PRODUCTS), "Sale products");
 
     // ---- Methods ----
     public ViewMode getViewMode() {
@@ -138,37 +126,5 @@ public class ProductListPage extends GeneralPage {
             added.add(addProductToCart(position));
         }
         return added;
-    }
-
-    // ---- Claude-AI: Final exam mock (TC12, TC15) ----
-
-    /**
-     * Claude-AI: Names of all products shown on the page, read from the product titles.
-     */
-    public List<String> getProductNames() {
-        int productCount = getProductCount();
-        log.info("Get names of [{}] products", productCount);
-        List<String> names = new ArrayList<>();
-        for (int position = 1; position <= productCount; position++) {
-            names.add(Element.dynamic(PRODUCT_TITLE_LINK, "Product title link #%s", position).getText());
-        }
-        return names;
-    }
-
-    /**
-     * Claude-AI: Reads every product that has the "Sale" badge: name, old price and sale price.
-     */
-    public List<SaleProduct> getSaleProducts() {
-        products.waitUntilPresent();
-        int saleCount = saleProducts.count();
-        log.info("Found [{}] sale products on the page", saleCount);
-        List<SaleProduct> result = new ArrayList<>();
-        for (int position = 1; position <= saleCount; position++) {
-            String name = Element.dynamic(SALE_PRODUCT_NAME, "Name of sale product #%s", position).getText();
-            String oldPriceText = Element.dynamic(SALE_PRODUCT_OLD_PRICE, "Old price of sale product #%s", position).getText();
-            String salePriceText = Element.dynamic(SALE_PRODUCT_NEW_PRICE, "Sale price of sale product #%s", position).getText();
-            result.add(new SaleProduct(name, PriceUtils.parse(oldPriceText), PriceUtils.parse(salePriceText)));
-        }
-        return result;
     }
 }

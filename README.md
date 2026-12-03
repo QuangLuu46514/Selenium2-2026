@@ -59,7 +59,6 @@ Open `reports/run_<yyyyMMdd_HHmmss>/extent-report.html` after a run. Failure scr
 | --- | --- |
 | `src/main/java/core/` | WebDriver lifecycle, element wrappers, logging, and reporting |
 | `src/test/java/testcases/testarchitecttraining/` | TestArchitect Training test cases |
-| `src/test/java/testcases/finalexam/` | Final exam test cases |
 | `src/test/java/pageobjects/` | Store and email page objects |
 | `src/test/java/assertions/` | Reusable assertions |
 | `src/test/java/businessflow/` | Account and login flows |
@@ -77,39 +76,30 @@ Open `reports/run_<yyyyMMdd_HHmmss>/extent-report.html` after a run. Failure scr
 <!-- Claude-AI: final exam section -->
 ## Final exam
 
-The final exam reuses this framework. The exercise code stays as it is. Final exam work goes in its own package, suite, and branches so the two never get mixed up.
+The final exam reuses this framework. Both exam cases are in one class, [FinalExamTest](src/test/java/testcases/testarchitecttraining/FinalExamTest.java), in the same package as the exercise tests. The exam is kept apart from the exercises by:
 
 | Item | Exercise | Final exam |
 | --- | --- | --- |
-| Test classes | `src/test/java/testcases/testarchitecttraining/` | `src/test/java/testcases/finalexam/` |
-| Class name | `BuyItemTest` | `FinalBuyItemTest` (starts with `Final`) |
-| Test description | `TC_01 - ...` | `[FINAL] TC_01 - ...` |
+| Test class | `BuyItemTest`, `OrderHistoryTest`, ... | `FinalExamTest` |
+| Test method | `TC01`, `TC02`, ... | `FTC01`, `FTC02` |
+| Test description | `TC_01 - ...` | `[FINAL] FTC_01 - ...` |
 | Suite | `suites/testarchitecttraining.xml` | `suites/final-exam.xml` |
 | Branch | `feature/...` | `final/...` |
 
-Page objects, flows, assertions, and test data are shared. If a final test needs a new or changed page method, add it to the shared code. Do not copy page objects into `finalexam`.
-
-### Add a final test case
-
-1. Create or open a `Final<Feature>Test` class in `testcases/finalexam` that extends `TestBase`.
-2. Start the `@Test` description with `[FINAL]`. The ExtentReport uses the description as the test name, so exam tests are easy to spot.
-3. Add the class and method to [final-exam.xml](src/test/resources/suites/final-exam.xml).
-4. Add a row to the coverage table below.
-
-`FinalBuyItemTest.TC01` is a sample that follows the same flow as exercise TC01. Replace or remove it when the real exam cases are ready.
+The ExtentReport uses the test description as the test name, so exam tests show up with the `[FINAL]` prefix.
 
 ### Run the final exam
 
-Run the whole final exam suite.
+Run both exam cases.
 
 ```sh
 mvn "-DsuiteXmlFile=src/test/resources/suites/final-exam.xml" test
 ```
 
-Run one final test case.
+Run one exam case.
 
 ```sh
-mvn "-Dtest=finalexam.FinalRegisteredUserOrderTest#Q1" test
+mvn "-Dtest=testarchitecttraining.FinalExamTest#FTC01" test
 ```
 
 In IntelliJ IDEA, right-click `final-exam.xml` and choose **Run**.
@@ -118,22 +108,10 @@ In IntelliJ IDEA, right-click `final-exam.xml` and choose **Run**.
 
 | ID | Test method | Scenario |
 | --- | --- | --- |
-| FINAL Q1 | `FinalRegisteredUserOrderTest.Q1` | Exam: a new user buys a random item with a random payment method and finds the order in order history |
-| FINAL Q2 | `FinalGuestCheckoutTest.Q2` | Exam: a guest buys 2 items, gets errors for blank mandatory fields, then completes the order |
-| FINAL TC01 | `FinalBuyItemTest.TC01` | Sample: buy one item while signed in (same flow as exercise TC01) |
-| FINAL TC11 | `FinalLoginTest.TC11` | Mock: error messages for blank username, blank password, and wrong password |
-| FINAL TC12 | `FinalSearchTest.TC12` | Mock: search by keyword, then search a keyword with no results |
-| FINAL TC13 | `FinalAddressTest.TC13` | Mock: save a billing address in My Account and check that checkout fills it in |
-| FINAL TC14 | `FinalProductDetailTest.TC14` | Mock: add quantity 2 from the product detail page and check the mini cart |
-| FINAL TC15 | `FinalSaleProductTest.TC15` | Mock: every product with the Sale badge has a sale price lower than the old price |
+| FTC01 | `FinalExamTest.FTC01` | A newly registered user buys a random item with a random payment method and finds the order in order history |
+| FTC02 | `FinalExamTest.FTC02` | A guest buys 2 items, gets errors for blank mandatory fields, then completes the order |
 
-TC11-TC15 are mock exam cases for practice, sized for a 4-hour exam without AI help.
-
-Demo-site notes found while preparing the mock exam:
-
-- **Wishlist** and **Quick View** do not work. Their AJAX requests return HTTP 401, the same issue as TC08, and Quick View shows "Error with ajax".
-- The **Offers** menu opens the Electronic Components & Supplies category. It is not a page with only sale products.
-- The search page sometimes returns a WordPress critical error (HTTP 500). Rerun before you debug the test.
+FTC01 waits for the activation mail on Mailinator, so it takes a few minutes.
 
 ### Submit the source code
 
